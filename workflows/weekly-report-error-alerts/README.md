@@ -10,10 +10,10 @@ Two small workflows that keep leaders informed and keep automations honest.
 
 ```mermaid
 flowchart LR
-  A[Monday 8:00] --> B[Read KPI sheet] --> C[Compare weeks in code] --> D[AI writes sentences] --> E[Gmail draft for review] --> F[Slack: ready to check]
+  A[Monday 8:00] --> B[Read KPI sheet] --> C[Compare weeks in code] --> D[AI writes sentences] --> E[Gmail draft for review] --> F[Slack message: ready to check]
 ```
 
-- **Numbers are calculated in code**, never by the AI. The code compares the two latest weeks on the sheet and marks each metric On track or Watch against its target.
+- **Numbers are calculated in code**, never by the AI. Code compares the two latest weeks. It marks each metric On track or Watch against its target.
 - The AI only writes sentences around those numbers. It is told not to round or add figures.
 - The report lands as a **draft**. A person checks it before it goes to the leader.
 
@@ -23,16 +23,16 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  A[Assigned workflow fails] --> N[Normalize the error] --> B[Slack alert with step, error and link]
-  N --> C[Backup email, sent even if Slack fails]
+  A[Assigned workflow fails] --> N[Normalize the error] --> B[Slack message with step, error and link]
+  N --> C[Backup email, sent even if the Slack message fails]
 ```
 
-Set it as the **Error workflow** in each other workflow's settings. A failed run sends a Slack alert and a backup email. The link to the failed run appears when n8n supplies one. Trigger failures have no run link.
+Set it as the **Error workflow** in each other workflow's settings. A failed run sends a Slack message and a backup email. The link to the failed run appears when n8n supplies one. Trigger failures have no run link.
 
 ## Set it up
 
 1. In n8n: **Import from file** → `weekly-report.json` and `error-alerts.json`.
-2. Connect Google Sheets, Anthropic, Gmail and Slack.
+2. Connect Google Sheets, Anthropic, Gmail and your Slack workspace.
 3. Make a sheet tab `KPIs` with the columns in `sample-data/kpis.csv`: `week_start, metric, value, target, direction`. Pick that spreadsheet in the Read KPI sheet node, which ships blank on purpose.
 4. Change `leader@example.com` and `you@example.com`.
 
@@ -49,7 +49,7 @@ Set it as the **Error workflow** in each other workflow's settings. A failed run
 
 ## Property example (Sample)
 
-`sample-data/owner-report.csv` holds two weeks of made-up numbers for a property owner: occupancy, rent collected, open work orders and days to fill a vacancy.
+`sample-data/owner-report.csv` holds two weeks of made-up numbers for a property owner. They cover occupancy, rent collected, open work orders and days to fill a vacancy.
 
 1. Paste the rows into the `KPIs` tab in place of `kpis.csv`.
 2. Run the weekly report.

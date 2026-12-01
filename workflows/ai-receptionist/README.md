@@ -2,7 +2,7 @@
 
 **Outcome: More booked calls.** A website chat that answers questions, checks open times and can book the visit. Its rules are instructions, not hard limits, so a person watches the handoffs.
 
-> **Built on sample data.** "Brightline Dental" is a fictional clinic. This is how I build it, not a client's live system.
+> **Built on sample data.** "Sample Dental Clinic" is a fictional clinic. This is how I build it, not a client's live system.
 
 ## What it does
 
@@ -12,7 +12,7 @@ flowchart LR
   B -- reads --> K[(Fixed knowledge base)]
   B --> C[Check calendar availability]
   B --> D[Book the visit]
-  B --> E[Hand off to a person on Slack]
+  B --> E[Hand off to a person in a Slack channel]
 ```
 
 The agent runs on Claude with a short memory of the chat. It can use three tools: check availability, book the visit, and hand off.
@@ -30,13 +30,13 @@ Written into the agent's instructions:
 ## The human check
 
 - A person writes and owns the knowledge base (`sample-data/faq.md`).
-- Before go-live I test it with a list of tricky questions: off-topic, price fishing, an emergency, a rude visitor. Each must end in a correct answer or a handoff.
+- Before go-live I test it with tricky questions: off-topic, price fishing, an emergency, a rude visitor. Each must end in a correct answer or a handoff.
 - Handoffs land in a Slack channel a person watches.
 
 ## Set it up
 
 1. In n8n: **Import from file** → `workflow.json`.
-2. Connect Anthropic, Google Calendar and Slack. Pick your calendar in both calendar tools. They ship blank on purpose.
+2. Connect Anthropic, Google Calendar and your Slack workspace. Pick your calendar in both calendar tools. They ship blank on purpose.
 3. Replace the knowledge in the agent's system message with the business's own FAQ.
 4. Use the chat's public URL, or embed it on the site.
 
@@ -53,6 +53,6 @@ Written into the agent's instructions:
 
 1. Paste it into the agent's instructions in place of `faq.md`.
 2. Ask the four test questions at the end of the file.
-3. Expected: it offers a showing, gives no deposit figure, hands the leak to a person and offers owners a call.
+3. Expected: it offers a showing and gives no deposit figure. It hands the leak to a person and offers owners a call.
 
 Its rules are instructions, not hard limits, so a person watches the handoffs.

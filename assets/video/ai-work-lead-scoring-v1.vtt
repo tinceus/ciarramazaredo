@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:04.851
+Someone fills out your form. Everyone figures somebody else will call them back.
+
+2
+00:00:05.551 --> 00:00:10.501
+So it just sits there. Nobody knows who to call first, and the follow-up never goes out.
+
+3
+00:00:11.201 --> 00:00:14.571
+Watch what happens when a simple workflow picks it up instead.
+
+4
+00:00:15.271 --> 00:00:21.181
+First, the lead lands in your Google Sheets spreadsheet, so it's saved before anything gets scored or sent.
+
+5
+00:00:21.881 --> 00:00:26.873
+Then it gets a score out of 100. This one scores 85, and you can see why.
+
+6
+00:00:27.573 --> 00:00:35.679
+Since it's hot, the Gmail app sends a reply with a booking link. The owner sees a Slack message in the new leads channel, with the reasons.
+
+7
+00:00:36.379 --> 00:00:41.286
+They pick a time, the workflow marks them as booked, and the team gets a Slack message.
+
+8
+00:00:41.986 --> 00:00:47.085
+A lead that isn't hot yet gets a friendly reply, then one follow-up if they haven't booked.
+
+9
+00:00:47.785 --> 00:00:51.283
+Every lead gets a score, so your team knows who to call first.
+
+10
+00:00:51.983 --> 00:00:55.951
+The rules are plain and written down, and every score shows its reasons.
+
+11
+00:00:56.651 --> 00:01:02.561
+This is a demo on sample data, read by an AI voice. It hasn't run on live accounts yet.
+
+12
+00:01:03.261 --> 00:01:08.871
+If you want this for your own leads, take the quick fit check. It ends with a suggested next step.

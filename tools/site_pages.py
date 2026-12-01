@@ -141,6 +141,7 @@ ROLES = [
         'task': ('task-growth-1', 'Clean a lead list and set scoring rules'),
         'workflow': ('ai-receptionist', 'AI receptionist that books visits'),
         'extra_link': ('/how-i-work#ai-safely', 'How I use AI safely'),
+        'more_links': [('/ai-work', 'Open my AI work desk')],
         'quote': None,
         'tools': 'ChatGPT · Claude · Gemini · Perplexity · NotebookLM · Zapier · GoHighLevel',
         'subject': 'AI Automation role',

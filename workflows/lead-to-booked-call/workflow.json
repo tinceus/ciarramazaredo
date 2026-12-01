@@ -3,7 +3,7 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Lead to booked call\nEvery lead is saved first, then scored with plain rules. Hot leads get a reply and the owner gets an alert. Other leads get a reply, then one follow-up after two days unless they have booked.\n\nSample data and a test live in the repo folder. Connect Google Sheets, Gmail and Slack after import.",
+        "content": "## Lead to booked call\nEvery lead is saved first, then scored with plain rules. Hot leads get a reply and the owner gets an alert. Other leads get a reply, then one follow-up after two days unless they have booked.\n\nSample data and a test live in the repo folder. Connect Google Sheets, Gmail, Slack and Google Calendar after import. Make one Google Calendar booking page titled Intro call.",
         "height": 200,
         "width": 420,
         "color": 4
@@ -24,8 +24,8 @@
         "responseMode": "onReceived",
         "options": {}
       },
-      "id": "46522b79-17ea-5714-b0bb-feaa0ff174d3",
-      "name": "New lead (form webhook)",
+      "id": "e352d486-9b17-5748-a0e3-203219492f35",
+      "name": "New lead",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
@@ -224,7 +224,7 @@
         "sendTo": "={{ $('Score lead').item.json.email }}",
         "subject": "Your intro call",
         "emailType": "text",
-        "message": "=Hi {{ $('Score lead').item.json.name.split(' ')[0] }},\n\nThanks for reaching out. You can pick a time that suits you here: https://cal.com/your-name/intro-call\n\nIf none of the times work, reply with two that do and I will make it happen.\n\nTalk soon",
+        "message": "=Hi {{ $('Score lead').item.json.name.split(' ')[0] }},\n\nThanks for reaching out. You can pick a time that suits you here: https://calendar.app.google/your-booking-page\n\nIf none of the times work, reply with two that do and I will make it happen.\n\nTalk soon",
         "options": {
           "appendAttribution": false
         }
@@ -249,8 +249,8 @@
         "text": "=Hot lead: {{ $('Score lead').item.json.name }} ({{ $('Score lead').item.json.company }}), score {{ $('Score lead').item.json.score }}. Why: {{ $('Score lead').item.json.reasons }}",
         "otherOptions": {}
       },
-      "id": "03a1852e-739a-5f24-bdf8-83d755e33508",
-      "name": "Alert owner on Slack",
+      "id": "0c50a5c7-2bdb-59d8-b307-fe22792d6ca7",
+      "name": "Alert the owner",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
@@ -263,7 +263,7 @@
         "sendTo": "={{ $json.email }}",
         "subject": "Thanks, here is what happens next",
         "emailType": "text",
-        "message": "=Hi {{ $json.name.split(' ')[0] }},\n\nThanks for getting in touch. When you are ready to talk it through, book a time here: https://cal.com/your-name/intro-call\n\nTalk soon",
+        "message": "=Hi {{ $json.name.split(' ')[0] }},\n\nThanks for getting in touch. When you are ready to talk it through, book a time here: https://calendar.app.google/your-booking-page\n\nTalk soon",
         "options": {
           "appendAttribution": false
         }
@@ -363,7 +363,7 @@
         "sendTo": "={{ $json.email }}",
         "subject": "Quick follow-up",
         "emailType": "text",
-        "message": "=Hi {{ $json.name.split(' ')[0] }},\n\nChecking in once. If a short call would help, here is the link: https://cal.com/your-name/intro-call\n\nIf the timing is wrong, no reply needed.",
+        "message": "=Hi {{ $json.name.split(' ')[0] }},\n\nChecking in once. If a short call would help, here is the link: https://calendar.app.google/your-booking-page\n\nIf the timing is wrong, no reply needed.",
         "options": {
           "appendAttribution": false
         }
@@ -379,20 +379,31 @@
     },
     {
       "parameters": {
-        "httpMethod": "POST",
-        "path": "booking-made",
-        "responseMode": "onReceived",
-        "options": {}
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "calendarId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "triggerOn": "eventCreated",
+        "options": {
+          "matchTerm": "Intro call"
+        }
       },
-      "id": "f29d6115-9149-5ec7-bd3d-205d31db47fa",
-      "name": "Booking made (calendar webhook)",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.1,
+      "id": "7aa9336e-d951-5b56-9ee1-7227f4e4c4f1",
+      "name": "Booking made",
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "typeVersion": 1.1,
       "position": [
         0,
         420
-      ],
-      "webhookId": "ba7d5fb9-e907-55a3-8589-f3342b19d99d"
+      ]
     },
     {
       "parameters": {
@@ -410,7 +421,7 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "email": "={{ ($json.body.payload?.attendees?.[0]?.email || $json.body.email || \"\").toLowerCase() }}",
+            "email": "={{ ((($json.attendees || []).find(a => !a.self && !a.resource) || {}).email || \"no-guest-on-this-event\").toLowerCase() }}",
             "status": "booked"
           },
           "matchingColumns": [
@@ -451,7 +462,7 @@
     }
   ],
   "connections": {
-    "New lead (form webhook)": {
+    "New lead": {
       "main": [
         [
           {
@@ -510,7 +521,7 @@
       "main": [
         [
           {
-            "node": "Alert owner on Slack",
+            "node": "Alert the owner",
             "type": "main",
             "index": 0
           }
@@ -550,7 +561,7 @@
         ]
       ]
     },
-    "Booking made (calendar webhook)": {
+    "Booking made": {
       "main": [
         [
           {

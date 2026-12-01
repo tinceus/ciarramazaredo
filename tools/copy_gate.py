@@ -19,6 +19,9 @@ PAGES = [p['file'] for p in build_site.all_pages(build_site.stories())]
 MAX_GRADE, MIN_SENTENCES = 9, 10
 # Story titles kept at three words by choice (plan task 3.5). Exempt by exact text only.
 SHORT_TITLES = {'The Onboarding Manual', 'The $86B Validation'}
+# Slack's brand terms require this exact sentence on any page that names Slack (international form, 19 words).
+# Exempt from the length rule by exact text only.
+REQUIRED_NOTICES = {'Slack is a trademark and service mark of Slack Technologies, Inc., registered in the U.S. and in other countries.'}
 DATA = 'assets/case-studies.js'
 BANNED = [
     'leverage', 'delve', 'unlock', 'elevate', r'optimi[sz]e', 'transformative', 'innovative',
@@ -131,7 +134,7 @@ def main():
                 words = s.split()
                 if re.search(r'[?!]$', s):
                     fails.append(f'{name}: sentence ends with ?/!: "{s[:90]}"')
-                if len(words) > MAX_WORDS and re.search(r'[a-z]', s) and s.endswith('.'):
+                if len(words) > MAX_WORDS and re.search(r'[a-z]', s) and s.endswith('.') and s not in REQUIRED_NOTICES:
                     fails.append(f'{name}: {len(words)} words: "{s[:110]}"')
                 low = s.lower()
                 for b in BANNED:

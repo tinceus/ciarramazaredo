@@ -81,10 +81,10 @@ def lead_to_booked_call():
     js = open(os.path.join(W, 'lead-to-booked-call/score-lead.js'), encoding='utf-8').read()
     js = js.replace("if (typeof module !== 'undefined') module.exports = { scoreLead };", '').rstrip()
     js += "\n\nreturn $input.all().map(item => ({ json: { ...item.json, ...scoreLead(item.json), reasons: scoreLead(item.json).reasons.join('; ') } }));\n"
-    booking = 'https://cal.com/your-name/intro-call'
+    booking = 'https://calendar.app.google/your-booking-page'  # placeholder: paste your Google Calendar booking page link
     n, c = [], {}
-    n.append(note('About this workflow', '## Lead to booked call\nEvery lead is saved first, then scored with plain rules. Hot leads get a reply and the owner gets an alert. Other leads get a reply, then one follow-up after two days unless they have booked.\n\nSample data and a test live in the repo folder. Connect Google Sheets, Gmail and Slack after import.', [-80, -300], 420, 200))
-    n.append(node('New lead (form webhook)', 'n8n-nodes-base.webhook', 2.1, {'httpMethod': 'POST', 'path': 'new-lead', 'responseMode': 'onReceived', 'options': {}}, [0, 0], webhookId=uid('lead-hook')))
+    n.append(note('About this workflow', '## Lead to booked call\nEvery lead is saved first, then scored with plain rules. Hot leads get a reply and the owner gets an alert. Other leads get a reply, then one follow-up after two days unless they have booked.\n\nSample data and a test live in the repo folder. Connect Google Sheets, Gmail, Slack and Google Calendar after import. Make one Google Calendar booking page titled Intro call.', [-80, -300], 420, 200))
+    n.append(node('New lead', 'n8n-nodes-base.webhook', 2.1, {'httpMethod': 'POST', 'path': 'new-lead', 'responseMode': 'onReceived', 'options': {}}, [0, 0], webhookId=uid('lead-hook')))
     n.append(node('Clean fields', 'n8n-nodes-base.set', 3.4, assign([
         ('created_at', '={{ $now.toISO() }}', 'string'),
         ('name', '={{ ($json.body.name || "").trim() }}', 'string'),
@@ -105,7 +105,7 @@ def lead_to_booked_call():
     n.append(node('Reply with booking link', 'n8n-nodes-base.gmail', 2.1, {
         'sendTo': "={{ $('Score lead').item.json.email }}", 'subject': 'Your intro call',
         'emailType': 'text', 'message': "=Hi {{ $('Score lead').item.json.name.split(' ')[0] }},\n\nThanks for reaching out. You can pick a time that suits you here: " + booking + "\n\nIf none of the times work, reply with two that do and I will make it happen.\n\nTalk soon", 'options': {'appendAttribution': False}}, [1340, -120]))
-    n.append(node('Alert owner on Slack', 'n8n-nodes-base.slack', 2.3, {
+    n.append(node('Alert the owner', 'n8n-nodes-base.slack', 2.3, {
         'select': 'channel', 'channelId': rl('#new-leads', 'name'),
         'text': "=Hot lead: {{ $('Score lead').item.json.name }} ({{ $('Score lead').item.json.company }}), score {{ $('Score lead').item.json.score }}. Why: {{ $('Score lead').item.json.reasons }}", 'otherOptions': {}}, [1560, -120]))
     n.append(node('Helpful reply', 'n8n-nodes-base.gmail', 2.1, {
@@ -119,16 +119,19 @@ def lead_to_booked_call():
         'sendTo': '={{ $json.email }}', 'subject': 'Quick follow-up',
         'emailType': 'text', 'message': "=Hi {{ $json.name.split(' ')[0] }},\n\nChecking in once. If a short call would help, here is the link: " + booking + "\n\nIf the timing is wrong, no reply needed.", 'options': {'appendAttribution': False}}, [2220, 120]))
     # Second trigger: booking made
-    n.append(node('Booking made (calendar webhook)', 'n8n-nodes-base.webhook', 2.1, {'httpMethod': 'POST', 'path': 'booking-made', 'responseMode': 'onReceived', 'options': {}}, [0, 420], webhookId=uid('booking-hook')))
+    # Polls the calendar; matchTerm keeps it to events made from the booking page titled "Intro call".
+    n.append(node('Booking made', 'n8n-nodes-base.googleCalendarTrigger', 1.1, {
+        'pollTimes': {'item': [{'mode': 'everyMinute'}]}, 'calendarId': rl(''), 'triggerOn': 'eventCreated',
+        'options': {'matchTerm': 'Intro call'}}, [0, 420]))
     n.append(node('Mark as booked', 'n8n-nodes-base.googleSheets', 4.6, sheets('update', 'Leads', {
-        'columns': {'mappingMode': 'defineBelow', 'value': {'email': '={{ ($json.body.payload?.attendees?.[0]?.email || $json.body.email || "").toLowerCase() }}', 'status': 'booked'},
+        'columns': {'mappingMode': 'defineBelow', 'value': {'email': '={{ ((($json.attendees || []).find(a => !a.self && !a.resource) || {}).email || "no-guest-on-this-event").toLowerCase() }}', 'status': 'booked'},
                     'matchingColumns': ['email'], 'schema': []}, 'options': {}}), [220, 420]))
     n.append(node('Tell the team', 'n8n-nodes-base.slack', 2.3, {
         'select': 'channel', 'channelId': rl('#new-leads', 'name'), 'text': '=Booked: {{ $json.email }}', 'otherOptions': {}}, [440, 420]))
-    for a, b in [('New lead (form webhook)', 'Clean fields'), ('Clean fields', 'Save lead first'), ('Save lead first', 'Score lead'),
-                 ('Score lead', 'Record score'), ('Record score', 'Hot lead?'), ('Reply with booking link', 'Alert owner on Slack'),
+    for a, b in [('New lead', 'Clean fields'), ('Clean fields', 'Save lead first'), ('Save lead first', 'Score lead'),
+                 ('Score lead', 'Record score'), ('Record score', 'Hot lead?'), ('Reply with booking link', 'Alert the owner'),
                  ('Helpful reply', 'Wait 2 days'), ('Wait 2 days', 'Check status'), ('Check status', 'Still not booked?'),
-                 ('Booking made (calendar webhook)', 'Mark as booked'), ('Mark as booked', 'Tell the team')]:
+                 ('Booking made', 'Mark as booked'), ('Mark as booked', 'Tell the team')]:
         link(c, a, b)
     link(c, 'Hot lead?', 'Reply with booking link', 0)
     link(c, 'Hot lead?', 'Helpful reply', 1)

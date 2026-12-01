@@ -170,7 +170,7 @@
       <li><strong>Save the data first</strong>Leads are saved to a sheet before anything else runs.</li>
       <li><strong>Rules for numbers</strong>Scores and totals come from plain code anyone can check.</li>
       <li><strong>A person checks</strong>AI drafts reports and replies, and a person checks them. Fixed emails and chat answers follow set rules.</li>
-      <li><strong>Failures speak up</strong>A failed run sends a Slack alert and a backup email.</li>
+      <li><strong>Failures speak up</strong>A failed run sends a Slack message and a backup email.</li>
     </ul>
   </div>
 </section>
@@ -197,20 +197,21 @@
   <div class="container" id="cards">
 
     <article id="lead-to-booked-call" class="card" data-outcome="leads booked">
-      <div class="card-top"><span class="outcome">No lead left behind</span><span class="label">Parts tested · 17 Nov 2026</span></div>
+      <div class="card-top"><span class="outcome">No lead left behind</span><span class="label">Parts tested · 30 Nov 2026</span></div>
       <h2>Lead to booked call</h2>
       <p>Every new lead is saved, scored and answered. Leads who have not booked get one follow-up.</p>
       <ol>
         <li>Save the lead to the sheet before anything else.</li>
         <li>Score it with plain rules. Hot-lead alerts show the reasons.</li>
-        <li>Hot leads get the booking link and the owner gets a Slack alert.</li>
+        <li>Hot leads get the booking link, and the owner sees a Slack message in #new-leads.</li>
         <li>No booking after two days means one polite follow-up.</li>
       </ol>
       <p class="check"><strong>Human check:</strong> a person owns the scoring rules and acts on every hot-lead alert.</p>
-      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Google Sheets</li><li>Gmail</li><li>Slack</li></ul>
+      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Google Sheets</li><li>Gmail</li><li>Slack app</li><li>Google Calendar</li></ul>
       <div class="actions">
         <a class="btn btn-primary" href="/workflows/lead-to-booked-call/workflow.json" download="lead-to-booked-call.json">Get the n8n file</a>
         <a class="btn" href="https://github.com/tinceus/ciarramazaredo/tree/main/workflows/lead-to-booked-call" target="_blank" rel="noopener">See how it works</a>
+        <a class="adapt" href="/ai-work#lead-scoring">Try the scoring</a>
         <a class="adapt" href="/ai-sprint?workflow=lead-to-booked-call#fit-check">Adapt this to my business</a>
       </div>
     </article>
@@ -224,10 +225,10 @@
         <li>Answer only from a knowledge base the business writes.</li>
         <li>Check the calendar and offer two open times.</li>
         <li>Book the visit and confirm the date, time and time zone.</li>
-        <li>Hand emergencies and complaints to a person on Slack.</li>
+        <li>Hand emergencies and complaints to a person in the Slack app.</li>
       </ol>
       <p class="check"><strong>Human check:</strong> run it against tricky questions before launch. Its rules are instructions, not hard limits, so a person watches the handoffs.</p>
-      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Claude</li><li>Google Calendar</li><li>Slack</li></ul>
+      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Claude</li><li>Google Calendar</li><li>Slack app</li></ul>
       <div class="actions">
         <a class="btn btn-primary" href="/workflows/ai-receptionist/workflow.json" download="ai-receptionist.json">Get the n8n file</a>
         <a class="btn" href="https://github.com/tinceus/ciarramazaredo/tree/main/workflows/ai-receptionist" target="_blank" rel="noopener">See how it works</a>
@@ -263,7 +264,7 @@
         <li>AI writes the sentences around those numbers. It is told not to change them.</li>
       </ol>
       <p class="check"><strong>Human check:</strong> the update lands as a draft. A person checks it before the leader sees it.</p>
-      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Google Sheets</li><li>Claude</li><li>Gmail</li><li>Slack</li></ul>
+      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Google Sheets</li><li>Claude</li><li>Gmail</li><li>Slack app</li></ul>
       <div class="actions">
         <a class="btn btn-primary" href="/workflows/weekly-report-error-alerts/weekly-report.json" download="weekly-report.json">Get the n8n file</a>
         <a class="btn" href="https://github.com/tinceus/ciarramazaredo/tree/main/workflows/weekly-report-error-alerts" target="_blank" rel="noopener">See how it works</a>
@@ -274,14 +275,14 @@
     <article id="error-alerts" class="card" data-outcome="silent">
       <div class="card-top"><span class="outcome">Nothing breaks silently</span><span class="label">Parts tested · 17 Nov 2026</span></div>
       <h2>Error alerts for your workflows</h2>
-      <p>When an assigned workflow fails, Slack and email both get an alert. It links to the failed run when n8n gives one.</p>
+      <p>When an assigned workflow fails, a Slack message and an email both go out. It links to the failed run when n8n gives one.</p>
       <ol>
         <li>Runs when a workflow that names it as its error workflow fails.</li>
-        <li>Posts the workflow, the step and the error to Slack.</li>
-        <li>Sends a backup email in case Slack is down.</li>
+        <li>Posts the workflow, the step and the error to a Slack channel.</li>
+        <li>Sends a backup email in case the Slack app is down.</li>
       </ol>
       <p class="check"><strong>Human check:</strong> every alert goes to a named owner who fixes the cause.</p>
-      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Slack</li><li>Gmail</li></ul>
+      <ul class="tools" aria-label="Tools"><li>n8n</li><li>Slack app</li><li>Gmail</li></ul>
       <div class="actions">
         <a class="btn btn-primary" href="/workflows/weekly-report-error-alerts/error-alerts.json" download="error-alerts.json">Get the n8n file</a>
         <a class="btn" href="https://github.com/tinceus/ciarramazaredo/tree/main/workflows/weekly-report-error-alerts" target="_blank" rel="noopener">See how it works</a>
@@ -366,7 +367,7 @@
     </div>
     <div>
       <h2>Your accounts stay yours</h2>
-      <p>The files carry no logins. You connect your own Gmail, Sheets, Slack and AI accounts after import.</p>
+      <p>The files carry no logins. You connect your own Gmail, Google Sheets, Slack workspace and AI accounts after import.</p>
     </div>
   </div>
 </section>

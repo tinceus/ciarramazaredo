@@ -42,6 +42,7 @@ CASE_LINKS = {
     'hackathon': ('trend-scoring', 'Trend scoring engine for writers', 'task-growth-1', 'Clean a lead list and set scoring rules'),
 }
 CASE_LASTMOD = '2026-11-17'
+AIWORK_LASTMOD = '2026-11-30'
 LINKEDIN_SVG = ('<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>')
 
 
@@ -261,6 +262,8 @@ def detail_page(item, hub_route, stories_by_id):
     links.append('<li><a href="/workflows#%s">Workflow: %s</a></li>' % (item['workflow'][0], esc(item['workflow'][1])))
     if item.get('extra_link'):
         links.append('<li><a href="%s">%s</a></li>' % (item['extra_link'][0], esc(item['extra_link'][1])))
+    for h, t in item.get('more_links', []):
+        links.append('<li><a href="%s">%s</a></li>' % (h, esc(t)))
     quote = ''
     if item.get('quote'):
         quote = '    <figure class="quote"><blockquote>%s</blockquote><figcaption>%s</figcaption></figure>\n' % (esc(item['quote'][0]), esc(item['quote'][1]))
@@ -539,6 +542,17 @@ def contact_page():
                       '<script type="application/ld+json">%s</script>\n' % crumbs_ld([('Home', '/'), ('Contact', route)]), alt=NAME)
 
 
+def ai_work_page():
+    """/ai-work: the Mac simulation. Data and HTML come from tools/ai_work_build.py; every step is computed."""
+    import ai_work_build
+    main, P, _ = ai_work_build.page(esc, None)
+    return page_shell('/ai-work', '%s · %s' % (P['title'], NAME), P['desc'], 'AI Automation role', main,
+                      '<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Lato:wght@400;700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">\n'
+                      '<link rel="stylesheet" href="/assets/ai-work.css">\n',
+                      '<script src="/workflows/lead-to-booked-call/score-lead.js"></script>\n<script src="/assets/ai-work-render.js"></script>\n'
+                      '<script src="/assets/ai-work.js"></script>\n', alt=NAME)
+
+
 def case_list(all_cs):
     rows = []
     for cs in all_cs:
@@ -590,8 +604,8 @@ class Facts(HTMLParser):
 
 def all_pages(cs_list):
     pages = [dict(route=r, file=f, floor=fl, lastmod=lm, subject=sub, llms=ll) for r, f, fl, lm, sub, ll in PAGES]
-    for r, f, fn in (('/ai-sprint', 'ai-sprint.html', 'sprint'), ('/sample-assessment', 'sample-assessment.html', 'sample'), ('/contact', 'contact.html', 'contact')):
-        pages.append(dict(route=r, file=f, floor=300, lastmod=ROLE_LASTMOD, subject='AI Sprint', llms=None, gen=fn))
+    for r, f, fn in (('/ai-sprint', 'ai-sprint.html', 'sprint'), ('/sample-assessment', 'sample-assessment.html', 'sample'), ('/contact', 'contact.html', 'contact'), ('/ai-work', 'ai-work.html', 'aiwork')):
+        pages.append(dict(route=r, file=f, floor=300, lastmod=AIWORK_LASTMOD if fn == 'aiwork' else ROLE_LASTMOD, subject='AI Sprint', llms=None, gen=fn))
     for hub_route, hub in site_pages.HUBS.items():
         pages.append(dict(route=hub_route, file=hub_route.lstrip('/') + '.html', floor=150, lastmod=ROLE_LASTMOD,
                           subject='Chief of Staff role', llms=None, hub=hub_route))
@@ -637,7 +651,8 @@ def llms(pages):
 
 ## Pages
 """ + '\n'.join(lines) + f"""
-{'' if site_pages.sprint_pending() else '- [AI Sprint](' + BASE + '/ai-sprint): one process reviewed in ' + site_pages.SPRINT_TERMS['size']['days'] + ', ending in a written brief (sample: ' + BASE + '/sample-assessment)' + chr(10)}- [Contact]({BASE}/contact): a role, or one process to automate
+{'' if site_pages.sprint_pending() else '- [AI Sprint](' + BASE + '/ai-sprint): one process reviewed in ' + site_pages.SPRINT_TERMS['size']['days'] + ', ending in a written brief (sample: ' + BASE + '/sample-assessment)' + chr(10)}- [AI work you can open]({BASE}/ai-work): two workflows run in a simulated Mac, step by step, with voiced walkthrough videos (sample data)
+- [Contact]({BASE}/contact): a role, or one process to automate
 - [Résumé (PDF)]({BASE}/resume) · [Plain résumé for job boards]({BASE}/resume-ats) · [Marketing Operations résumé]({BASE}/resume-marketing-ops) · [AI Automation résumé]({BASE}/resume-ai-automation)
 
 ## Roles and industries
@@ -661,7 +676,7 @@ def build():
     by_id = {c['id']: c for c in cs_list}
     for p in pages:
         if p.get('gen'):
-            text = {'sprint': sprint_page, 'sample': sample_page, 'contact': contact_page}[p['gen']]()
+            text = {'sprint': sprint_page, 'sample': sample_page, 'contact': contact_page, 'aiwork': ai_work_page}[p['gen']]()
         elif p.get('hub'):
             text = hub_page(p['hub'], by_id)
         elif p.get('detail'):

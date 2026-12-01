@@ -1,4 +1,4 @@
-# Brightline Dental (fictional) - receptionist knowledge
+# Sample Dental Clinic (fictional) - receptionist knowledge
 
 Hours: Monday to Friday, 8:00 to 17:00 US Eastern. Closed weekends.
 Services: cleanings, whitening, fillings, crowns, Invisalign consultations.

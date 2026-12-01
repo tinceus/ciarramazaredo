@@ -1,0 +1,1786 @@
+{
+  "page": {
+    "title": "AI work you can open",
+    "desc": "Two workflow samples by Ciarra Amor G. Mazaredo you can try: lead scoring and a recorded morning ops check, each with what it is worth to you.",
+    "h1": "Two workflows you can open",
+    "nojs": "Turn on JavaScript to try these live. Everything below is the same work, shown flat.",
+    "lede": "Leads wait, invoices slip, and nobody is sure who owns what. Here are two fixes, run step by step on sample data in familiar apps."
+  },
+  "items": [
+    {
+      "id": "lead-scoring",
+      "short": "Lead scoring",
+      "kind": "Live",
+      "label": "Parts tested, sample data",
+      "h": "Score a lead with plain rules",
+      "intro": "Pick a sample lead or type your own. The score updates as you type.",
+      "samples": [
+        {
+          "tab": "Alex, dental studio",
+          "name": "Alex Sample",
+          "email": "alex@example.com",
+          "phone": "555 0101",
+          "company": "Sample Dental Studio",
+          "budget": "5000+",
+          "source": "referral",
+          "message": "We need help with follow-up and are ready to start this week.",
+          "score": 85,
+          "tier": "hot",
+          "reasons": [
+            "+15 left a phone number",
+            "+10 named a company",
+            "+30 budget 5000+",
+            "+10 high-intent source (referral)",
+            "+20 message shows urgency"
+          ],
+          "received": "2026-11-29 15:20"
+        },
+        {
+          "tab": "Jordan, home repair",
+          "name": "Jordan Sample",
+          "email": "jordan@example.com",
+          "phone": "",
+          "company": "Sample Home Repair",
+          "budget": "1000-5000",
+          "source": "website",
+          "message": "Please share how your pricing works.",
+          "score": 40,
+          "tier": "warm",
+          "reasons": [
+            "+10 named a company",
+            "+20 budget 1000-5000",
+            "+10 high-intent source (website)"
+          ],
+          "received": "2026-11-26 16:05"
+        },
+        {
+          "tab": "Riley, just looking",
+          "name": "Riley Sample",
+          "email": "riley@example.com",
+          "phone": "",
+          "company": "",
+          "budget": "",
+          "source": "instagram",
+          "message": "Just curious. Please send me your guide.",
+          "score": 0,
+          "tier": "nurture",
+          "reasons": [
+            "+-15 message shows research, not buying"
+          ],
+          "received": "2026-11-29 17:30"
+        }
+      ],
+      "value": [
+        [
+          "What you get",
+          "Every new lead gets a score and a tier. Your team knows who to call first."
+        ],
+        [
+          "Why you can trust it",
+          "The rules are plain code, not AI. Every score lists its reasons. A test file makes {checks} checks on sample leads, and they pass."
+        ],
+        [
+          "How soon",
+          "There's no pause step between the form and the first reply. Nothing here waits on your team. The call itself is still yours."
+        ],
+        [
+          "What it asks of you",
+          "You tell me what a good lead looks like. You connect your own form and your own accounts. This sample has not run on live accounts. Setup is {setup} steps, and they're written in the README."
+        ],
+        [
+          "What this unlocks",
+          "A scored lead can trigger a reply and a booking link."
+        ]
+      ],
+      "links": [
+        [
+          "/workflows#lead-to-booked-call",
+          "See the whole workflow"
+        ],
+        [
+          "/ai-sprint?workflow=lead-to-booked-call#fit-check",
+          "Adapt this to my business"
+        ]
+      ],
+      "runs": {
+        "A": {
+          "paths": [
+            "P1",
+            "P4"
+          ],
+          "sample": 0
+        },
+        "B": {
+          "paths": [
+            "P2"
+          ],
+          "sample": 1
+        },
+        "C": {
+          "path": "P3",
+          "insert": {
+            "after": "Helpful reply",
+            "path": "P4"
+          },
+          "sample": 2
+        }
+      },
+      "booking_owner": "owner@example.com",
+      "steps": {
+        "New lead": [
+          "Someone fills out your form",
+          "Pick a sample lead or type your own, then press Send."
+        ],
+        "Clean fields": [
+          "The details get tidied up",
+          "Extra spaces come off, and the email goes into lower case so it matches later."
+        ],
+        "Save lead first": [
+          "The lead's saved first",
+          "A new row goes into the Leads tab before anything gets scored or sent."
+        ],
+        "Score lead": [
+          "It gets a score out of 100",
+          "These are the same rules the real workflow runs. Every point comes with a reason."
+        ],
+        "Record score": [
+          "The score goes on the row",
+          "It looks up the row by email, then fills in the score and tier."
+        ],
+        "Hot lead?": [
+          "The score decides the next step",
+          "Hot leads get a reply, and the owner sees a Slack message. Everyone else gets a reply, then one check-in if they haven't booked."
+        ],
+        "Reply with booking link": [
+          "A reply with a booking link",
+          "Here's the email the Gmail app would send. Nothing is sent from this page."
+        ],
+        "Alert the owner": [
+          "The owner sees it in #new-leads",
+          "A Slack message lists the score and the reasons. Nothing is sent from this page."
+        ],
+        "Helpful reply": [
+          "Everyone else gets a friendly reply",
+          "Here's the email the Gmail app would send. Nothing is sent from this page."
+        ],
+        "Wait 2 days": [
+          "Then it waits two days",
+          "The real workflow pauses here. This demo skips ahead so you don't have to wait."
+        ],
+        "Check status": [
+          "It checks the row again",
+          "It looks at the status column to see if they've booked yet."
+        ],
+        "Still not booked?": [
+          "Booked leads stop here",
+          "If they've booked, there's no follow-up. If not, it keeps going."
+        ],
+        "Follow-up email": [
+          "One follow-up, and that's it",
+          "The Gmail app would send one short check-in. Nothing is sent from this page."
+        ],
+        "Booking made": [
+          "They pick a time",
+          "They book on your Google Calendar booking page. The workflow checks the calendar every minute and sees it."
+        ],
+        "Mark as booked": [
+          "The row says booked",
+          "It looks up their row by email and changes the status to booked."
+        ],
+        "Tell the team": [
+          "The team hears about it",
+          "A short Slack message says who booked. Nothing is sent from this page."
+        ]
+      },
+      "cal_slots": [
+        {
+          "day": "Tue",
+          "hour": 10,
+          "minute": 0
+        },
+        {
+          "day": "Wed",
+          "hour": 14,
+          "minute": 30
+        },
+        {
+          "day": "Thu",
+          "hour": 9,
+          "minute": 0
+        }
+      ],
+      "cal_show_slot": 0,
+      "levers": {
+        "New lead": [
+          "What it asks of you",
+          "Nobody has to start it."
+        ],
+        "Clean fields": [
+          "What it asks of you",
+          "Nobody retypes the details."
+        ],
+        "Save lead first": [
+          "Why you can trust it",
+          "It's saved before anything is scored or sent."
+        ],
+        "Score lead": [
+          "Why you can trust it",
+          "Every point comes with a reason."
+        ],
+        "Record score": [
+          "Why you can trust it",
+          "The score is on the row for anyone to check."
+        ],
+        "Hot lead?": [
+          "What it asks of you",
+          "Nobody sorts leads by hand."
+        ],
+        "Reply with booking link": [
+          "How soon",
+          "There's no pause step before this reply."
+        ],
+        "Alert the owner": [
+          "What you get",
+          "The owner knows who to call first."
+        ],
+        "Helpful reply": [
+          "How soon",
+          "There's no pause step before this reply."
+        ],
+        "Wait 2 days": [
+          "What it asks of you",
+          "Nobody has to remember the follow-up."
+        ],
+        "Check status": [
+          "Why you can trust it",
+          "It reads the row again before it acts."
+        ],
+        "Still not booked?": [
+          "What you get",
+          "Booked leads don't get chased."
+        ],
+        "Follow-up email": [
+          "What you get",
+          "The lead gets one check-in."
+        ],
+        "Booking made": [
+          "What you get",
+          "A call is on the calendar."
+        ],
+        "Mark as booked": [
+          "Why you can trust it",
+          "The row shows who's booked."
+        ],
+        "Tell the team": [
+          "What you get",
+          "The team knows a call is booked."
+        ]
+      },
+      "files": {
+        "README.md": "The written procedure (SOP): how to set it up and run it",
+        "workflow.json": "The workflow you import into n8n",
+        "score-lead.js": "The scoring rules",
+        "score-lead.test.js": "The checks on the rules",
+        "sample-data": "Sample leads to try"
+      },
+      "narration": [
+        {
+          "kind": "hook",
+          "screen": "New lead. Everyone thinks someone else has it.",
+          "voice": "Someone fills out your form. Everyone figures somebody else will call them back.",
+          "bg": {
+            "run": "A",
+            "step": 1
+          }
+        },
+        {
+          "kind": "hook",
+          "screen": "Nobody's sure who calls first.",
+          "voice": "So it just sits there. Nobody knows who to call first, and the follow-up never goes out.",
+          "bg": {
+            "run": "A",
+            "step": 3
+          }
+        },
+        {
+          "kind": "turn",
+          "screen": "Now watch a workflow pick it up.",
+          "voice": "Watch what happens when a simple workflow picks it up instead.",
+          "bg": {
+            "run": "A",
+            "step": 4
+          }
+        },
+        {
+          "kind": "step",
+          "screen": "1. Saved in the Google Sheets app",
+          "voice": "First, the lead lands in your Google Sheets spreadsheet, so it's saved before anything gets scored or sent.",
+          "steps": [
+            1,
+            3
+          ],
+          "shot": {
+            "run": "A",
+            "step": 3
+          }
+        },
+        {
+          "kind": "step",
+          "screen": "2. Scored out of 100",
+          "voice": "Then it gets a score out of 100. This one scores {score}, and you can see why.",
+          "steps": [
+            4,
+            5
+          ],
+          "shot": {
+            "run": "A",
+            "step": 4
+          }
+        },
+        {
+          "kind": "step",
+          "screen": "3. A reply from the Gmail app, a Slack message in #new-leads",
+          "voice": "Since it's hot, the Gmail app sends a reply with a booking link. The owner sees a Slack message in the new leads channel, with the reasons.",
+          "steps": [
+            6,
+            8
+          ],
+          "shot": {
+            "run": "A",
+            "step": 8
+          }
+        },
+        {
+          "kind": "step",
+          "screen": "4. Booked, and the team knows",
+          "voice": "They pick a time, the workflow marks them as booked, and the team gets a Slack message.",
+          "steps": [
+            9,
+            11
+          ],
+          "shot": {
+            "run": "A",
+            "step": 9
+          }
+        },
+        {
+          "kind": "branch",
+          "screen": "Not hot yet: a friendly reply, then one follow-up unless they book",
+          "voice": "A lead that isn't hot yet gets a friendly reply, then one follow-up if they haven't booked.",
+          "shot": {
+            "run": "B",
+            "step": 11
+          }
+        },
+        {
+          "kind": "value",
+          "label": "What you get",
+          "screen": "Your team knows who to call first.",
+          "voice": "Every lead gets a score, so your team knows who to call first.",
+          "keys": [
+            "call first"
+          ]
+        },
+        {
+          "kind": "value",
+          "label": "Why you can trust it",
+          "screen": "Plain rules. Every score shows why.",
+          "voice": "The rules are plain and written down, and every score shows its reasons.",
+          "keys": [
+            "reasons"
+          ]
+        },
+        {
+          "kind": "honest",
+          "screen": "Demo on sample data. Not run on live accounts yet.",
+          "voice": "This is a demo on sample data, read by an AI voice. It hasn't run on live accounts yet."
+        },
+        {
+          "kind": "cta",
+          "screen": "Adapt this to your leads. Take the fit check.",
+          "voice": "If you want this for your own leads, take the quick fit check. It ends with a suggested next step.",
+          "href": "/ai-sprint?workflow=lead-to-booked-call#fit-check"
+        }
+      ],
+      "video": {
+        "src": "/assets/video/ai-work-lead-scoring-v1.mp4",
+        "poster": "/assets/video/ai-work-lead-scoring-v1.jpg",
+        "captions": "/assets/video/ai-work-lead-scoring-v1.vtt"
+      }
+    },
+    {
+      "id": "morning-checks",
+      "short": "Morning checks",
+      "kind": "Recorded",
+      "label": "Recorded dry run, made-up data",
+      "h": "Six checks before the day starts",
+      "intro": "I built a read-only script that checks a small agency's registers. This is one recorded test run on made-up registers.",
+      "run": "Fixed test clock: {date}. Test run on made-up registers.",
+      "value": [
+        [
+          "What you get",
+          "One short list, built for the start of the day. It names what is waiting and who picks it up."
+        ],
+        [
+          "Why you can trust it",
+          "The script only reads. It does not send, pay or change a record. A source it cannot read is reported, never counted as zero."
+        ],
+        [
+          "How soon",
+          "{checks} checks run from one command. In this run they read {tabs} tabs and found {found} items. It was a test, so no alert went out."
+        ],
+        [
+          "What it asks of you",
+          "Your team keeps its registers current. The checks find gaps. People close them."
+        ],
+        [
+          "What this unlocks",
+          "Once a gap is visible, it can get an owner."
+        ]
+      ],
+      "links": [
+        [
+          "/contact",
+          "Ask me about a routine like this"
+        ]
+      ],
+      "sheets": {
+        "Approvals": {
+          "header": [
+            "Added on",
+            "Routine",
+            "Type",
+            "For",
+            "What a yes will do",
+            "Draft link",
+            "Needs yes from",
+            "Decision",
+            "Decided on",
+            "Sent on",
+            "Sent by"
+          ],
+          "rows": [
+            {
+              "Added on": "2026-11-12 16:00",
+              "Routine": "Lead follow-up",
+              "Type": "Email draft",
+              "For": "Sample Bakery proposal",
+              "What a yes will do": "Sends the proposal email",
+              "Draft link": "Drafts folder, file 14",
+              "Needs yes from": "Founder A",
+              "Decision": "",
+              "Decided on": "",
+              "Sent on": "",
+              "Sent by": ""
+            },
+            {
+              "Added on": "2026-11-13 14:00",
+              "Routine": "Content calendar",
+              "Type": "Social post",
+              "For": "Sample Yoga Studio launch post",
+              "What a yes will do": "Schedules the post",
+              "Draft link": "Drafts folder, file 15",
+              "Needs yes from": "Founder B",
+              "Decision": "Approved",
+              "Decided on": "2026-11-13 15:10",
+              "Sent on": "2026-11-13 15:30",
+              "Sent by": "Ops lead"
+            },
+            {
+              "Added on": "2026-11-16 08:00",
+              "Routine": "Lead follow-up",
+              "Type": "Quote",
+              "For": "Sample Dental Studio quote",
+              "What a yes will do": "Sends the quote",
+              "Draft link": "Drafts folder, file 16",
+              "Needs yes from": "Founder A",
+              "Decision": "",
+              "Decided on": "",
+              "Sent on": "",
+              "Sent by": ""
+            }
+          ],
+          "lists": {
+            "Type": "Approval type",
+            "Needs yes from": "Owner",
+            "Decision": "Approval decision"
+          }
+        },
+        "Calls": {
+          "header": [
+            "Date",
+            "Lead email",
+            "Host",
+            "Why they booked",
+            "Two things to learn",
+            "Likely objection",
+            "Held or no-show",
+            "Notes (150 words, said vs guessed)",
+            "Recommendation sent on",
+            "Follow-up 1",
+            "Follow-up 2",
+            "Follow-up 3",
+            "What we already sent",
+            "Rule-out signals",
+            "Ready",
+            "Decision",
+            "Next step",
+            "Next step date"
+          ],
+          "rows": [
+            {
+              "Date": "2026-11-11",
+              "Lead email": "dental@example.com",
+              "Host": "Ops lead",
+              "Why they booked": "Wants more online bookings",
+              "Two things to learn": "Budget and timeline",
+              "Likely objection": "Price",
+              "Held or no-show": "Held",
+              "Notes (150 words, said vs guessed)": "",
+              "Recommendation sent on": "",
+              "Follow-up 1": "",
+              "Follow-up 2": "",
+              "Follow-up 3": "",
+              "What we already sent": "",
+              "Rule-out signals": "",
+              "Ready": "Yes",
+              "Decision": "Send proposal",
+              "Next step": "Proposal draft",
+              "Next step date": "2026-11-16"
+            },
+            {
+              "Date": "2026-11-18",
+              "Lead email": "bakery@example.com",
+              "Host": "Founder A",
+              "Why they booked": "Needs a posting plan",
+              "Two things to learn": "Who posts today",
+              "Likely objection": "Time to review posts",
+              "Held or no-show": "",
+              "Notes (150 words, said vs guessed)": "",
+              "Recommendation sent on": "",
+              "Follow-up 1": "",
+              "Follow-up 2": "",
+              "Follow-up 3": "",
+              "What we already sent": "",
+              "Rule-out signals": "",
+              "Ready": "No",
+              "Decision": "",
+              "Next step": "",
+              "Next step date": ""
+            },
+            {
+              "Date": "2026-11-06",
+              "Lead email": "cafe@example.com",
+              "Host": "Founder B",
+              "Why they booked": "Menu launch help",
+              "Two things to learn": "",
+              "Likely objection": "",
+              "Held or no-show": "No-show",
+              "Notes (150 words, said vs guessed)": "",
+              "Recommendation sent on": "",
+              "Follow-up 1": "2026-11-07",
+              "Follow-up 2": "",
+              "Follow-up 3": "",
+              "What we already sent": "",
+              "Rule-out signals": "",
+              "Ready": "",
+              "Decision": "Close for now",
+              "Next step": "",
+              "Next step date": ""
+            }
+          ],
+          "lists": {
+            "Host": "Owner",
+            "Ready": "Yes no"
+          }
+        },
+        "Clients": {
+          "header": [
+            "Client ID",
+            "Business name",
+            "Registered name",
+            "Registered address",
+            "TIN",
+            "Says yes",
+            "Day-to-day contact",
+            "Invoice contact",
+            "Preferred channel",
+            "Project lead",
+            "Agreement link",
+            "Agreement signed on",
+            "Portfolio permission",
+            "Permission date",
+            "Newsletter permission",
+            "Access we hold",
+            "Access removed on",
+            "Delete files after",
+            "Notes"
+          ],
+          "rows": [
+            {
+              "Client ID": "C-01",
+              "Business name": "Sample Bakery",
+              "Registered name": "Sample Bakery Inc",
+              "Registered address": "On file",
+              "TIN": "On file",
+              "Says yes": "Co-owner",
+              "Day-to-day contact": "Co-owner",
+              "Invoice contact": "bakery@example.com",
+              "Preferred channel": "Email",
+              "Project lead": "Founder A",
+              "Agreement link": "",
+              "Agreement signed on": "2026-09-01",
+              "Portfolio permission": "Yes",
+              "Permission date": "2026-09-01",
+              "Newsletter permission": "No",
+              "Access we hold": "Page admin",
+              "Access removed on": "",
+              "Delete files after": "",
+              "Notes": ""
+            },
+            {
+              "Client ID": "C-02",
+              "Business name": "Sample Yoga Studio",
+              "Registered name": "Sample Yoga Studio",
+              "Registered address": "On file",
+              "TIN": "On file",
+              "Says yes": "Studio lead",
+              "Day-to-day contact": "Studio lead",
+              "Invoice contact": "yoga@example.com",
+              "Preferred channel": "Chat",
+              "Project lead": "Founder B",
+              "Agreement link": "",
+              "Agreement signed on": "2026-10-12",
+              "Portfolio permission": "No",
+              "Permission date": "",
+              "Newsletter permission": "Yes",
+              "Access we hold": "Scheduler login",
+              "Access removed on": "",
+              "Delete files after": "",
+              "Notes": ""
+            },
+            {
+              "Client ID": "C-03",
+              "Business name": "Sample Dental Studio",
+              "Registered name": "Sample Dental Clinic",
+              "Registered address": "On file",
+              "TIN": "On file",
+              "Says yes": "Clinic manager",
+              "Day-to-day contact": "Front desk",
+              "Invoice contact": "dental@example.com",
+              "Preferred channel": "Email",
+              "Project lead": "Ops lead",
+              "Agreement link": "",
+              "Agreement signed on": "2026-07-15",
+              "Portfolio permission": "Yes",
+              "Permission date": "2026-07-15",
+              "Newsletter permission": "No",
+              "Access we hold": "Site admin, ad account",
+              "Access removed on": "2026-10-31",
+              "Delete files after": "2027-04-30",
+              "Notes": ""
+            }
+          ],
+          "lists": {
+            "Project lead": "Owner",
+            "Portfolio permission": "Yes no",
+            "Newsletter permission": "Yes no"
+          }
+        },
+        "Decisions": {
+          "header": [
+            "Date",
+            "Decision",
+            "Why",
+            "Options considered",
+            "Decided by",
+            "Asked",
+            "Can be undone",
+            "Review on",
+            "What happened",
+            "Replaced by",
+            "Link"
+          ],
+          "rows": [
+            {
+              "Date": "2026-10-05",
+              "Decision": "Raise the starter plan price",
+              "Why": "Plans ran over hours",
+              "Options considered": "Raise price or cut scope",
+              "Decided by": "Founder A",
+              "Asked": "All founders",
+              "Can be undone": "Yes",
+              "Review on": "2026-11-05",
+              "What happened": "Kept the new price",
+              "Replaced by": "",
+              "Link": ""
+            },
+            {
+              "Date": "2026-11-02",
+              "Decision": "Pause paid ads for November",
+              "Why": "Calendar is full",
+              "Options considered": "",
+              "Decided by": "Founder B",
+              "Asked": "Founder A",
+              "Can be undone": "Yes",
+              "Review on": "2026-12-01",
+              "What happened": "",
+              "Replaced by": "",
+              "Link": ""
+            },
+            {
+              "Date": "2026-11-09",
+              "Decision": "Move client check-ins to Thursdays",
+              "Why": "Fewer clashes with calls",
+              "Options considered": "",
+              "Decided by": "Ops lead",
+              "Asked": "All founders",
+              "Can be undone": "Yes",
+              "Review on": "2026-12-09",
+              "What happened": "",
+              "Replaced by": "",
+              "Link": ""
+            }
+          ],
+          "lists": {
+            "Decided by": "Owner",
+            "Can be undone": "Yes no"
+          }
+        },
+        "Leads": {
+          "header": [
+            "Received at",
+            "Email",
+            "Offer",
+            "Source page",
+            "UTM",
+            "Newsletter opt-in",
+            "Consent version",
+            "Score (yes)",
+            "Answers",
+            "Gaps",
+            "Situation",
+            "Decider",
+            "Goal 90 days",
+            "Obstacle",
+            "Help wanted",
+            "Note",
+            "Fit (auto)",
+            "Tier",
+            "Owner",
+            "Stage",
+            "Stage date",
+            "Business",
+            "Contact name",
+            "Client type",
+            "Problem",
+            "Fit",
+            "Fit reason",
+            "Signal",
+            "Engagement",
+            "Expected fee",
+            "Next action",
+            "Next date",
+            "Outcome or reason lost",
+            "Permission"
+          ],
+          "rows": [
+            {
+              "Received at": "2026-11-10 09:40",
+              "Email": "dental@example.com",
+              "Offer": "Website care plan",
+              "Source page": "Pricing page",
+              "UTM": "newsletter",
+              "Newsletter opt-in": "Yes",
+              "Consent version": "v2",
+              "Score (yes)": "5 of 6",
+              "Answers": "",
+              "Gaps": "",
+              "Situation": "",
+              "Decider": "",
+              "Goal 90 days": "",
+              "Obstacle": "",
+              "Help wanted": "",
+              "Note": "",
+              "Fit (auto)": "Good fit",
+              "Tier": "Warm",
+              "Owner": "Ops lead",
+              "Stage": "Call booked",
+              "Stage date": "2026-11-11",
+              "Business": "Sample Dental Studio",
+              "Contact name": "Clinic manager",
+              "Client type": "Clinic",
+              "Problem": "Old site, few bookings",
+              "Fit": "Yes",
+              "Fit reason": "",
+              "Signal": "",
+              "Engagement": "",
+              "Expected fee": "",
+              "Next action": "Discovery call",
+              "Next date": "2026-11-18",
+              "Outcome or reason lost": "",
+              "Permission": ""
+            },
+            {
+              "Received at": "2026-11-12 10:00",
+              "Email": "plumbing@example.com",
+              "Offer": "Social care plan",
+              "Source page": "Contact page",
+              "UTM": "",
+              "Newsletter opt-in": "",
+              "Consent version": "",
+              "Score (yes)": "4 of 6",
+              "Answers": "",
+              "Gaps": "",
+              "Situation": "",
+              "Decider": "",
+              "Goal 90 days": "",
+              "Obstacle": "",
+              "Help wanted": "",
+              "Note": "",
+              "Fit (auto)": "Good fit",
+              "Tier": "Hot",
+              "Owner": "",
+              "Stage": "New",
+              "Stage date": "",
+              "Business": "Sample Plumbing Co",
+              "Contact name": "Owner",
+              "Client type": "Home services",
+              "Problem": "No posts since August",
+              "Fit": "",
+              "Fit reason": "",
+              "Signal": "",
+              "Engagement": "",
+              "Expected fee": "",
+              "Next action": "",
+              "Next date": "",
+              "Outcome or reason lost": "",
+              "Permission": ""
+            },
+            {
+              "Received at": "2026-11-13 11:30",
+              "Email": "bakery@example.com",
+              "Offer": "Social care plan",
+              "Source page": "Instagram bio link",
+              "UTM": "",
+              "Newsletter opt-in": "",
+              "Consent version": "",
+              "Score (yes)": "3 of 6",
+              "Answers": "",
+              "Gaps": "",
+              "Situation": "",
+              "Decider": "",
+              "Goal 90 days": "",
+              "Obstacle": "",
+              "Help wanted": "",
+              "Note": "",
+              "Fit (auto)": "Maybe",
+              "Tier": "Warm",
+              "Owner": "Founder A",
+              "Stage": "Replied",
+              "Stage date": "2026-11-13",
+              "Business": "Sample Bakery",
+              "Contact name": "Co-owner",
+              "Client type": "Food and drink",
+              "Problem": "",
+              "Fit": "",
+              "Fit reason": "",
+              "Signal": "",
+              "Engagement": "",
+              "Expected fee": "",
+              "Next action": "Send sample calendar",
+              "Next date": "2026-11-17",
+              "Outcome or reason lost": "",
+              "Permission": ""
+            },
+            {
+              "Received at": "2026-11-15 20:10",
+              "Email": "yoga@example.com",
+              "Offer": "Launch package",
+              "Source page": "Home page",
+              "UTM": "",
+              "Newsletter opt-in": "",
+              "Consent version": "",
+              "Score (yes)": "2 of 6",
+              "Answers": "",
+              "Gaps": "",
+              "Situation": "",
+              "Decider": "",
+              "Goal 90 days": "",
+              "Obstacle": "",
+              "Help wanted": "",
+              "Note": "",
+              "Fit (auto)": "Maybe",
+              "Tier": "Nurture",
+              "Owner": "",
+              "Stage": "New",
+              "Stage date": "",
+              "Business": "Sample Yoga Studio",
+              "Contact name": "Studio lead",
+              "Client type": "Fitness",
+              "Problem": "",
+              "Fit": "",
+              "Fit reason": "",
+              "Signal": "",
+              "Engagement": "",
+              "Expected fee": "",
+              "Next action": "",
+              "Next date": "",
+              "Outcome or reason lost": "",
+              "Permission": ""
+            }
+          ],
+          "lists": {
+            "Offer": "Offer",
+            "Tier": "Tier",
+            "Owner": "Owner",
+            "Stage": "Stage",
+            "Fit": "Fit",
+            "Permission": "Permission"
+          }
+        },
+        "Money": {
+          "header": [
+            "Invoice no.",
+            "Client",
+            "Project",
+            "For",
+            "Amount",
+            "Currency",
+            "Sent on",
+            "Due on",
+            "Status",
+            "Paid on",
+            "Payment reference",
+            "Confirmation sent on",
+            "Reminders sent",
+            "Possibly paid, check bank",
+            "Notes"
+          ],
+          "rows": [
+            {
+              "Invoice no.": "INV-031",
+              "Client": "Sample Bakery",
+              "Project": "P-014",
+              "For": "October social care plan",
+              "Amount": "18000",
+              "Currency": "PHP",
+              "Sent on": "2026-10-27",
+              "Due on": "2026-11-10",
+              "Status": "Sent",
+              "Paid on": "",
+              "Payment reference": "",
+              "Confirmation sent on": "",
+              "Reminders sent": "",
+              "Possibly paid, check bank": "No",
+              "Notes": ""
+            },
+            {
+              "Invoice no.": "INV-032",
+              "Client": "Sample Yoga Studio",
+              "Project": "P-015",
+              "For": "Launch package, first half",
+              "Amount": "25000",
+              "Currency": "PHP",
+              "Sent on": "2026-10-29",
+              "Due on": "2026-11-12",
+              "Status": "Overdue",
+              "Paid on": "",
+              "Payment reference": "",
+              "Confirmation sent on": "",
+              "Reminders sent": "2026-11-13",
+              "Possibly paid, check bank": "No",
+              "Notes": ""
+            },
+            {
+              "Invoice no.": "INV-029",
+              "Client": "Sample Dental Studio",
+              "Project": "P-011",
+              "For": "Site rebuild, final half",
+              "Amount": "40000",
+              "Currency": "PHP",
+              "Sent on": "2026-10-22",
+              "Due on": "2026-11-05",
+              "Status": "Paid",
+              "Paid on": "2026-11-04",
+              "Payment reference": "Bank transfer 4471",
+              "Confirmation sent on": "2026-11-04",
+              "Reminders sent": "",
+              "Possibly paid, check bank": "No",
+              "Notes": ""
+            },
+            {
+              "Invoice no.": "INV-033",
+              "Client": "Sample Bakery",
+              "Project": "P-014",
+              "For": "November social care plan",
+              "Amount": "18000",
+              "Currency": "PHP",
+              "Sent on": "2026-11-16",
+              "Due on": "2026-11-30",
+              "Status": "Sent",
+              "Paid on": "",
+              "Payment reference": "",
+              "Confirmation sent on": "",
+              "Reminders sent": "",
+              "Possibly paid, check bank": "No",
+              "Notes": ""
+            }
+          ],
+          "lists": {
+            "Status": "Money status",
+            "Possibly paid, check bank": "Yes no"
+          }
+        },
+        "Projects": {
+          "header": [
+            "Project ID",
+            "Client",
+            "Project name",
+            "Engagement",
+            "Project lead",
+            "Team",
+            "Handoff accepted on",
+            "Brief link",
+            "Timeline link",
+            "Client approved on",
+            "Start checklist complete on",
+            "Measure",
+            "Starting figure",
+            "Next milestone",
+            "Next date",
+            "Rounds used",
+            "Status",
+            "Why",
+            "Decisions needed from client",
+            "Fee",
+            "Invoiced",
+            "Paid",
+            "Change requests",
+            "Accepted on",
+            "Closed on",
+            "Result at 30 days",
+            "Retro held on"
+          ],
+          "rows": [
+            {
+              "Project ID": "P-011",
+              "Client": "C-03",
+              "Project name": "Dental site rebuild",
+              "Engagement": "Fixed project",
+              "Project lead": "Ops lead",
+              "Team": "Ops lead, Founder B",
+              "Handoff accepted on": "2026-07-20",
+              "Brief link": "",
+              "Timeline link": "",
+              "Client approved on": "2026-07-25",
+              "Start checklist complete on": "2026-07-26",
+              "Measure": "Online bookings a week",
+              "Starting figure": "",
+              "Next milestone": "",
+              "Next date": "",
+              "Rounds used": "2 of 2",
+              "Status": "Closed",
+              "Why": "",
+              "Decisions needed from client": "",
+              "Fee": "80000",
+              "Invoiced": "Yes",
+              "Paid": "Yes",
+              "Change requests": "",
+              "Accepted on": "2026-10-28",
+              "Closed on": "2026-10-30",
+              "Result at 30 days": "",
+              "Retro held on": "2026-11-03"
+            },
+            {
+              "Project ID": "P-014",
+              "Client": "C-01",
+              "Project name": "Bakery social care plan",
+              "Engagement": "Monthly plan",
+              "Project lead": "Founder A",
+              "Team": "Founder A",
+              "Handoff accepted on": "2026-09-02",
+              "Brief link": "",
+              "Timeline link": "",
+              "Client approved on": "",
+              "Start checklist complete on": "",
+              "Measure": "Posts on schedule",
+              "Starting figure": "",
+              "Next milestone": "December calendar",
+              "Next date": "2026-11-20",
+              "Rounds used": "",
+              "Status": "Active",
+              "Why": "",
+              "Decisions needed from client": "",
+              "Fee": "18000 a month",
+              "Invoiced": "Yes",
+              "Paid": "Partly",
+              "Change requests": "",
+              "Accepted on": "",
+              "Closed on": "",
+              "Result at 30 days": "",
+              "Retro held on": ""
+            },
+            {
+              "Project ID": "P-015",
+              "Client": "C-02",
+              "Project name": "Yoga studio launch",
+              "Engagement": "Fixed project",
+              "Project lead": "Founder B",
+              "Team": "Founder B, Ops lead",
+              "Handoff accepted on": "2026-10-14",
+              "Brief link": "",
+              "Timeline link": "",
+              "Client approved on": "",
+              "Start checklist complete on": "",
+              "Measure": "Class sign-ups",
+              "Starting figure": "",
+              "Next milestone": "Launch week report",
+              "Next date": "2026-11-27",
+              "Rounds used": "1 of 2",
+              "Status": "Active",
+              "Why": "",
+              "Decisions needed from client": "",
+              "Fee": "50000",
+              "Invoiced": "Half",
+              "Paid": "No",
+              "Change requests": "",
+              "Accepted on": "",
+              "Closed on": "",
+              "Result at 30 days": "",
+              "Retro held on": ""
+            }
+          ],
+          "lists": {
+            "Engagement": "Engagement",
+            "Project lead": "Owner",
+            "Status": "Project status"
+          }
+        },
+        "Rota": {
+          "header": [
+            "Weekday",
+            "On duty",
+            "Backup",
+            "Call slots per week"
+          ],
+          "rows": [
+            {
+              "Weekday": "Monday",
+              "On duty": "Ops lead",
+              "Backup": "Founder A",
+              "Call slots per week": "3"
+            },
+            {
+              "Weekday": "Tuesday",
+              "On duty": "Founder A",
+              "Backup": "Founder B",
+              "Call slots per week": "2"
+            },
+            {
+              "Weekday": "Wednesday",
+              "On duty": "Founder B",
+              "Backup": "Ops lead",
+              "Call slots per week": "2"
+            },
+            {
+              "Weekday": "Thursday",
+              "On duty": "Ops lead",
+              "Backup": "Founder B",
+              "Call slots per week": "3"
+            },
+            {
+              "Weekday": "Friday",
+              "On duty": "Founder A",
+              "Backup": "Ops lead",
+              "Call slots per week": "1"
+            }
+          ],
+          "lists": {
+            "On duty": "Owner",
+            "Backup": "Owner"
+          }
+        },
+        "Tasks": {
+          "header": [
+            "Task",
+            "Project",
+            "Owner",
+            "Done by",
+            "Reviewer",
+            "Due",
+            "Status",
+            "Figuring out or just making",
+            "Must have or nice to have",
+            "Waiting on",
+            "Waiting since",
+            "How we know it is done",
+            "Proof link",
+            "Checked by",
+            "Waived reason"
+          ],
+          "rows": [
+            {
+              "Task": "Draft bakery December calendar",
+              "Project": "P-014",
+              "Owner": "Founder A",
+              "Done by": "Founder A",
+              "Reviewer": "Ops lead",
+              "Due": "2026-11-20",
+              "Status": "Doing",
+              "Figuring out or just making": "Just making",
+              "Must have or nice to have": "Must have",
+              "Waiting on": "",
+              "Waiting since": "",
+              "How we know it is done": "Client approves the calendar",
+              "Proof link": "",
+              "Checked by": "",
+              "Waived reason": ""
+            },
+            {
+              "Task": "Send yoga launch report",
+              "Project": "P-015",
+              "Owner": "Founder B",
+              "Done by": "Founder B",
+              "Reviewer": "Founder A",
+              "Due": "2026-11-13",
+              "Status": "Done",
+              "Figuring out or just making": "",
+              "Must have or nice to have": "",
+              "Waiting on": "",
+              "Waiting since": "",
+              "How we know it is done": "Report sent to studio lead",
+              "Proof link": "Reports folder",
+              "Checked by": "Founder A",
+              "Waived reason": ""
+            },
+            {
+              "Task": "Fix dental site booking form",
+              "Project": "P-011",
+              "Owner": "Ops lead",
+              "Done by": "Ops lead",
+              "Reviewer": "",
+              "Due": "2026-10-28",
+              "Status": "Waived",
+              "Figuring out or just making": "",
+              "Must have or nice to have": "",
+              "Waiting on": "",
+              "Waiting since": "",
+              "How we know it is done": "",
+              "Proof link": "",
+              "Checked by": "",
+              "Waived reason": "Clinic switched booking tools"
+            },
+            {
+              "Task": "Plan yoga January shoot",
+              "Project": "P-015",
+              "Owner": "Founder B",
+              "Done by": "Founder B",
+              "Reviewer": "Ops lead",
+              "Due": "2026-11-27",
+              "Status": "To do",
+              "Figuring out or just making": "Figuring out",
+              "Must have or nice to have": "Nice to have",
+              "Waiting on": "",
+              "Waiting since": "",
+              "How we know it is done": "",
+              "Proof link": "",
+              "Checked by": "",
+              "Waived reason": ""
+            }
+          ],
+          "lists": {
+            "Owner": "Owner",
+            "Done by": "Done by",
+            "Reviewer": "Owner",
+            "Status": "Task status",
+            "Figuring out or just making": "Known",
+            "Must have or nice to have": "Priority"
+          }
+        }
+      },
+      "terminal": [
+        "# Standing checks",
+        "",
+        "Now: 2026-11-16 08:07. Registers: made-up registers",
+        "Tabs read: Approvals, Calls, Clients, Decisions, Leads, Money, Projects, Rota, Tasks",
+        "Found: 3",
+        "",
+        "1. Leads with no owner past four working hours: 1",
+        "   - Leads row 3: Sample Plumbing Co, arrived 2026-11-12 10:00, 17.0 working hours with no owner",
+        "2. Approvals with no decision after one working day: 1",
+        "   - Approvals row 2: Email draft for Sample Bakery proposal, added 2026-11-12 16:00, waiting on Founder A, 11.0 working hours",
+        "3. Invoices overdue with no reminder logged, or flagged possibly paid: 1",
+        "   - Money row 2: invoice INV-031, Sample Bakery, PHP 18000, due 2026-11-10, 6 days overdue, no reminder logged",
+        "4. Closed projects whose client access has no removal date: 0",
+        "5. Decisions past their review date with what happened empty: 0",
+        "6. Tasks blocked, or past due and neither done nor waived: 0"
+      ],
+      "command": "python3 checks.py --registers made-up-registers --now \"2026-11-16 08:07\"",
+      "reads": {
+        "leads": {
+          "Leads": [
+            "Received at",
+            "Owner",
+            "Email",
+            "Business"
+          ]
+        },
+        "approvals": {
+          "Approvals": [
+            "Added on",
+            "Type",
+            "For",
+            "Needs yes from",
+            "Decision"
+          ]
+        },
+        "invoices": {
+          "Money": [
+            "Invoice no.",
+            "Client",
+            "Amount",
+            "Currency",
+            "Due on",
+            "Status",
+            "Paid on",
+            "Reminders sent",
+            "Possibly paid, check bank"
+          ]
+        },
+        "access": {
+          "Projects": [
+            "Project ID",
+            "Client",
+            "Closed on"
+          ],
+          "Clients": [
+            "Client ID",
+            "Business name",
+            "Access we hold",
+            "Access removed on"
+          ]
+        },
+        "decisions": {
+          "Decisions": [
+            "Date",
+            "Decision",
+            "Review on",
+            "What happened"
+          ]
+        },
+        "tasks": {
+          "Tasks": [
+            "Task",
+            "Project",
+            "Owner",
+            "Due",
+            "Status"
+          ]
+        }
+      },
+      "only_reads": "The script reads the registers only. It opens no calendar or inbox.",
+      "steps": {
+        "run": [
+          "One command starts the checks",
+          "The script only reads, so nothing changes. This is a test run on made-up sheets."
+        ],
+        "found": [
+          "Check {n} finds something",
+          "It's in the {tab} tab, row {row}. Here's the line the script printed."
+        ],
+        "nothing": [
+          "Check {n} comes back clean",
+          "It read {tabs} and found nothing. A zero means it looked."
+        ],
+        "brief": [
+          "Here's what's waiting",
+          "The brief lists all {found}. No alert went out in this test."
+        ]
+      },
+      "levers": {
+        "run": [
+          "How soon",
+          "One run covers all {six} checks."
+        ],
+        "found": [
+          "Why you can trust it",
+          "It names the tab and the row."
+        ],
+        "nothing": [
+          "What it asks of you",
+          "Nobody opens that sheet to find nothing."
+        ],
+        "brief": [
+          "What you get",
+          "One short list of what's stuck."
+        ]
+      },
+      "narration": [
+        {
+          "kind": "hook",
+          "screen": "Something's already waiting. Nobody's opened the sheet.",
+          "voice": "Some mornings, there's already something waiting on someone. It's sitting in a spreadsheet nobody's opened yet.",
+          "bg": {
+            "run": "M",
+            "step": 2
+          }
+        },
+        {
+          "kind": "hook",
+          "screen": "A lead nobody owns, an approval with no answer, a late invoice.",
+          "voice": "It might be a lead nobody owns, an approval nobody's answered, or a late invoice.",
+          "bg": {
+            "run": "M",
+            "step": 3
+          }
+        },
+        {
+          "kind": "turn",
+          "screen": "One script checks it all. Read only.",
+          "voice": "This little script checks all of it in one go. It only reads, so nothing gets changed.",
+          "bg": {
+            "run": "M",
+            "step": 1
+          }
+        },
+        {
+          "kind": "step",
+          "screen": "{six} checks across the team's sheets",
+          "voice": "It runs {six} checks across the team's sheets: leads, approvals, invoices, closed projects, decisions and tasks.",
+          "steps": [
+            1,
+            1
+          ],
+          "shot": {
+            "run": "M",
+            "step": 1
+          }
+        },
+        {
+          "kind": "step",
+          "screen": "{three} things found",
+          "voice": "This test run found {three}: a lead with no owner, a stuck approval, and an overdue invoice.",
+          "steps": [
+            2,
+            4
+          ],
+          "shot": {
+            "run": "M",
+            "step": 2
+          }
+        },
+        {
+          "kind": "step",
+          "screen": "The other checks: clean",
+          "voice": "The other {clean} checks came back clean, and a zero means it looked.",
+          "steps": [
+            5,
+            7
+          ],
+          "shot": {
+            "run": "M",
+            "step": 5
+          }
+        },
+        {
+          "kind": "step",
+          "label": "What you get",
+          "screen": "One short list of what's stuck.",
+          "voice": "You start the day with one short list of what's stuck, right down to the row.",
+          "keys": [
+            "one short list"
+          ],
+          "shot": {
+            "run": "M",
+            "step": 8
+          },
+          "steps": [
+            8,
+            8
+          ]
+        },
+        {
+          "kind": "honest",
+          "screen": "A test on made-up sheets. No alert went out.",
+          "voice": "This was a test on made-up sheets, so no alert went out. The voice is AI."
+        },
+        {
+          "kind": "cta",
+          "screen": "Ask about a morning check for your team.",
+          "voice": "If your team runs on spreadsheets like this, ask about a morning check of your own.",
+          "href": "/contact"
+        }
+      ],
+      "video": {
+        "src": "/assets/video/ai-work-morning-checks-v1.mp4",
+        "poster": "/assets/video/ai-work-morning-checks-v1.jpg",
+        "captions": "/assets/video/ai-work-morning-checks-v1.vtt"
+      }
+    }
+  ],
+  "apps": {
+    "form": {
+      "name": "Web form",
+      "logo": null,
+      "logo_source": null,
+      "logo_sha256": null
+    },
+    "n8n": {
+      "name": "n8n",
+      "logo": null,
+      "logo_source": null,
+      "logo_sha256": null
+    },
+    "sheets": {
+      "name": "Google Sheets app",
+      "logo": "/assets/img/brands/sheets_2020q4_48dp.png",
+      "logo_source": "https://www.gstatic.com/images/branding/product/2x/sheets_2020q4_48dp.png",
+      "logo_sha256": "7bef05dde4e1e8e9c5e7374cab674241f4d77b8574b19e829f2f414fe94191a6"
+    },
+    "gmail": {
+      "name": "Gmail app",
+      "logo": "/assets/img/brands/gmail_2020q4_48dp.png",
+      "logo_source": "https://www.gstatic.com/images/branding/product/2x/gmail_2020q4_48dp.png",
+      "logo_sha256": "a5cf5c35082aa506518402699c5c5bbc2416742904c60a8cdd81731a2b080bad"
+    },
+    "slack": {
+      "name": "Slack app",
+      "logo": "/assets/img/brands/slack-icon.png",
+      "logo_source": "https://slack.com/media-kit",
+      "logo_sha256": "a1068c646a766aaf137d2600c11d991a0b0d68c3d4d6e33032ca84297940536c"
+    },
+    "calendar": {
+      "name": "Google Calendar app",
+      "logo": "/assets/img/brands/calendar_2020q4_48dp.png",
+      "logo_source": "https://www.gstatic.com/images/branding/product/2x/calendar_2020q4_48dp.png",
+      "logo_sha256": "c2a7600e39f41146589f8ff9111d6f756f94d0af6f83ec98ab6768c985bf7d3b"
+    },
+    "terminal": {
+      "name": "Terminal",
+      "logo": null,
+      "logo_source": null,
+      "logo_sha256": null
+    },
+    "registers": {
+      "name": "Registers",
+      "logo": null,
+      "logo_source": null,
+      "logo_sha256": null
+    },
+    "brief": {
+      "name": "Brief",
+      "logo": null,
+      "logo_source": null,
+      "logo_sha256": null
+    },
+    "files": {
+      "name": "Files",
+      "logo": null,
+      "logo_source": null,
+      "logo_sha256": null
+    }
+  },
+  "trademark": [
+    "Gmail, Google Sheets and Google Calendar are trademarks of Google LLC. n8n is a trademark of n8n GmbH.",
+    "These tools are named because the workflow connects to them. No endorsement is implied.",
+    "Slack is a trademark and service mark of Slack Technologies, Inc., registered in the U.S. and in other countries."
+  ],
+  "ui": {
+    "mode_show": "Show me",
+    "mode_try": "Let me try",
+    "mode_explore": "Explore freely",
+    "modes_label": "How to use the simulation",
+    "frame_label": "Interactive Mac simulation · sample data",
+    "start_over": "Start over",
+    "focus_view": "Focus view",
+    "mac_label": "Simulated Mac screen",
+    "dock_label": "Apps in this run",
+    "menubar_label": "Menu bar",
+    "step_of": "{n} / {total}",
+    "show_step": "Show this step",
+    "next": "Next",
+    "skip": "Skip step",
+    "prev": "Previous",
+    "take_me": "Take me there",
+    "wait_send": "Press Send in the Web form window.",
+    "wait_dock": "Open the {app} from the dock.",
+    "wait_book": "Press the booking link in the email, or press Next to let two days pass.",
+    "explore_title": "Explore this run",
+    "explore_line": "Open any app in the dock. Each one shows how it ends for this lead.",
+    "back_guided": "Back to the guided run",
+    "run_A": "Hot lead books",
+    "run_B": "Not hot, never books",
+    "run_C": "Not hot, books during the wait",
+    "run_label": "Run: {run}",
+    "run_changed": "The run changed to: {run}.",
+    "not_sent": "Not sent. This is the email the workflow would send.",
+    "not_posted": "Not posted. This is the message the workflow would post.",
+    "btn_close": "Close",
+    "btn_min": "Minimise",
+    "btn_zoom": "Zoom",
+    "menu_view": "View",
+    "menu_window": "Window",
+    "menu_help": "Help",
+    "about": "About this simulation",
+    "back_workflows": "Back to workflows",
+    "as_list": "As a list",
+    "close_all": "Close all",
+    "keys": "Keyboard shortcuts",
+    "nothing_open": "Nothing open yet.",
+    "about_title": "About this simulation",
+    "about_1": "This is a simulated Mac, built for this page. Nothing here connects to a real account.",
+    "about_2": "Lead scoring runs the real scoring rules in your browser. Morning checks replays one recorded test run.",
+    "keys_title": "Keyboard shortcuts",
+    "keys_1": "Tab moves to the next control.",
+    "keys_2": "Enter or Space presses it.",
+    "keys_3": "Arrow keys move between tabs and list rows.",
+    "keys_4": "Esc closes the open window or menu.",
+    "starts": "Starts when",
+    "does": "Does",
+    "passes": "Passes on",
+    "rule": "Rule",
+    "raw": "Raw settings",
+    "rules_link": "Read the rules (score-lead.js)",
+    "starts_trigger": "It's a trigger, so nothing runs before it.",
+    "starts_after": "Right after {name} finishes.",
+    "does_webhook": "Waits for the form to send a {method} request to /{path}.",
+    "does_calendar": "Checks the calendar {poll} for a {event} with \"{term}\" in it.",
+    "event_eventCreated": "new event",
+    "poll_everyMinute": "every minute",
+    "does_set": "Sets {count} fields: {names}.",
+    "does_sheets_append": "Adds a new row to the {tab} tab.",
+    "does_sheets_update": "Finds the row in the {tab} tab by {match}, then writes {cols}.",
+    "does_sheets_read": "Reads the row in the {tab} tab that matches the lead's {col}.",
+    "does_code": "Runs the scoring rules from score-lead.js on the lead.",
+    "does_if": "Checks if {field} {op} {value}.",
+    "op_equals": "is",
+    "op_notEquals": "isn't",
+    "does_gmail": "Writes an email to the lead with the subject \"{subject}\".",
+    "does_slack": "Posts a message in the {channel} Slack channel.",
+    "does_wait": "Pauses the run for {amount} {unit}.",
+    "rule_if": "Yes if {field} {op} {value}.",
+    "rule_wait": "{amount} {unit}, then it carries on.",
+    "rule_code": "The rules live in score-lead.js, with a test file next to it.",
+    "passes_yes": "If yes: {name}.",
+    "passes_no": "If no: {name}.",
+    "passes_yes_stop": "If yes: the run stops here.",
+    "passes_no_stop": "If no: the run stops here.",
+    "passes_to": "Then {name}.",
+    "passes_end": "Nothing. This is the last step.",
+    "decided": "For this lead, the answer is {way}.",
+    "way_0": "yes",
+    "way_1": "no",
+    "score_line": "Score {score} out of 100. Tier: {tier}.",
+    "tier_hot": "hot",
+    "tier_warm": "warm",
+    "tier_nurture": "nurture",
+    "to": "To",
+    "subject": "Subject",
+    "channel": "Channel",
+    "send": "Send",
+    "booking_link": "[booking link]",
+    "not_given": "not given",
+    "cal_page": "Booking page",
+    "cal_pick": "Pick a time",
+    "cal_book": "Book this time",
+    "cal_booked": "Booked. The event is on the calendar now.",
+    "cal_guest": "Guest",
+    "cal_times": "Tue 10:00 · Wed 14:30 · Thu 09:00",
+    "cal_week": "This week",
+    "sheet_tab": "Tab",
+    "read_only": "Read only",
+    "sample_rows": "Sample rows",
+    "how_used": "How this sheet is used",
+    "note_list": "Dropdown, from the {list} list.",
+    "note_check": "Check {n} reads this column.",
+    "grid_hint": "Scroll sideways to see every column.",
+    "reads_mark": "Read by check {n}",
+    "term_tag": "Fixed test clock",
+    "brief_head": "{found} items need someone.",
+    "brief_read": "Read in this run",
+    "brief_clean": "Checked. None found.",
+    "rail_label": "Demo on sample data · AI voiceover",
+    "rail_making": "The video is being made. It plays here when it's ready.",
+    "transcript": "Transcript of the recorded run",
+    "tm_label": "About the tool names",
+    "switch": "Show these as a Mac",
+    "back_list": "Back to the list",
+    "open": "Open",
+    "no_signals": "No signals yet. Add a detail to see the score move.",
+    "score_failed": "The scoring file did not load. The table above shows the three samples, scored earlier.",
+    "calc_empty": "Put in your own numbers. I won't guess them.",
+    "calc_nums": "Use numbers only.",
+    "calc_both": "Add both numbers to see your estimate.",
+    "calc_out": "You spend about {hours} hours a week on this now.",
+    "wf_tabs": "Workflows",
+    "steps_h": "Every step, in order",
+    "pick_after_import": "you pick this after import",
+    "no_match": "No row matched, so this part of the run stops here.",
+    "field_name": "Name",
+    "field_email": "Email",
+    "field_phone": "Phone",
+    "field_company": "Company",
+    "field_source": "Where they came from",
+    "field_budget": "Budget",
+    "field_message": "Their message",
+    "sim_tag": "simulated",
+    "sample_tag": "sample",
+    "sk_workspace": "Sample workspace",
+    "sk_channels": "Channels",
+    "sk_bot": "n8n",
+    "sk_app_tag": "APP",
+    "sk_composer": "Messages here come from the workflow",
+    "sk_earlier": "Earlier sample runs",
+    "sk_this": "This run",
+    "sk_home": "Home",
+    "sk_dms": "DMs",
+    "sk_activity": "Activity",
+    "sk_more": "More",
+    "gc_booking_tab": "Booking page",
+    "gc_week_tab": "Week",
+    "gc_pick": "Select an appointment time",
+    "gc_today": "Today",
+    "gc_days": "Mon Tue Wed Thu Fri",
+    "gc_empty": "No events yet this week.",
+    "gc_booked_by": "Booked by {guest}",
+    "gs_fx": "fx",
+    "gs_one_record": "{n} steps in this workflow use this tab.",
+    "gm_compose": "Compose",
+    "gm_label": "Not sent (demo)",
+    "gm_search": "Search mail",
+    "gm_to": "to {to}",
+    "lane_lead": "Your lead",
+    "lane_flow": "The workflow",
+    "lane_team": "Your team",
+    "lane_script": "The script",
+    "lane_does": "does it",
+    "lane_hears": "hears about it",
+    "lane_line": "{does} does this step.",
+    "lane_heard": "{hears} hears about it.",
+    "swim_lead": "Who does what. The workflow runs {working} steps. Your lead sets off {triggers} of them.",
+    "swim_morn": "Who does what. The script runs {six} checks, and your team reads the brief.",
+    "lever_line": "{lever}: {reason}",
+    "save_caption": "Saved first, so a later failure can't lose the lead.",
+    "errproof_caption": "Error-proofing: the script only reads.",
+    "calc_title": "Your own estimate",
+    "calc_mine": "This is your number, not mine.",
+    "calc_lead_a": "Minutes you spend sorting and replying to each lead",
+    "calc_lead_b": "Leads you get each week",
+    "calc_morn_a": "Minutes you spend on checks like these each morning",
+    "calc_morn_b": "Working days a week",
+    "no_match_title": "No row matched",
+    "live_step": "Step {n} of {total}. {title}. {line}",
+    "wait_pick": "Pick a time on the booking page.",
+    "end_note": "That's the last step. Press Start over to run it again.",
+    "play": "Play it through",
+    "pause": "Pause",
+    "canvas_tab": "Canvas",
+    "list_tab": "List",
+    "off_run": "not in this run",
+    "files_title": "lead-to-booked-call",
+    "files_note": "The real folder in the public repo. Each file opens on GitHub.",
+    "onscreen": "What the video shows on screen",
+    "src_google_ads": "Google Ads campaign"
+  }
+}

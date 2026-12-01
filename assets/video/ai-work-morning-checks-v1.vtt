@@ -1,0 +1,37 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:06.302
+Some mornings, there's already something waiting on someone. It's sitting in a spreadsheet nobody's opened yet.
+
+2
+00:00:07.002 --> 00:00:11.951
+It might be a lead nobody owns, an approval nobody's answered, or a late invoice.
+
+3
+00:00:12.651 --> 00:00:17.835
+This little script checks all of it in one go. It only reads, so nothing gets changed.
+
+4
+00:00:18.535 --> 00:00:25.490
+It runs six checks across the team's sheets: leads, approvals, invoices, closed projects, decisions and tasks.
+
+5
+00:00:26.190 --> 00:00:31.566
+This test run found three: a lead with no owner, a stuck approval, and an overdue invoice.
+
+6
+00:00:32.266 --> 00:00:35.807
+The other three checks came back clean, and a zero means it looked.
+
+7
+00:00:36.507 --> 00:00:40.433
+You start the day with one short list of what's stuck, right down to the row.
+
+8
+00:00:41.133 --> 00:00:45.698
+This was a test on made-up sheets, so no alert went out. The voice is AI.
+
+9
+00:00:46.398 --> 00:00:50.857
+If your team runs on spreadsheets like this, ask about a morning check of your own.
