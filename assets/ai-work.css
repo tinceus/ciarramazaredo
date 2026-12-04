@@ -29,6 +29,11 @@
 .ow-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--whisper); padding: 4px; border-radius: 12px; margin-bottom: 14px; }
 .ow-tabs button { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: none; padding: 8px 12px; border-radius: 9px; cursor: pointer; color: var(--smoke); }
 .ow-tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px rgba(14,14,18,.08); }
+@media (max-width: 599px) {  /* three sample tabs do not fit one row on a phone: equal columns, the business on its own line */
+  .ow-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .ow-tabs button { padding: 8px 6px; line-height: 1.3; }
+  .ow-tabsub { display: block; }
+}
 .ow-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
 .ow-form label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
 .ow-form input, .ow-form select, .ow-form textarea { font: inherit; font-size: 15px; font-weight: 400; border: 1px solid #cfd0da; border-radius: 8px; padding: 8px 10px; background: var(--paper); color: var(--ink); }

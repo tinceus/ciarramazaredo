@@ -2,6 +2,10 @@
 """Voice and assemble the /ai-work videos from the frames tools/video/frames.js wrote. Dev only (tools/ is not deployed).
 
   VOICE_PY=<python with kokoro-onnx> python3 tools/video/assemble.py <frames dir> [--version 1]
+  python3 tools/video/assemble.py <frames dir> --version 2 --only lead-scoring --reuse-audio 1
+
+--reuse-audio N takes each line's audio from version N's mp4 at its .vtt cue times instead of voicing it again.
+Use it when only the pictures changed: every frame's line must match the old cue text exactly, or it stops.
 
 Each frame's line is voiced on its own with Kokoro (voice af_heart, normal speed), so each scene lasts exactly as long as
 its line plus a short pause, and the captions are timed from the measured audio. Stills with fades: no screen motion.
@@ -37,17 +41,28 @@ def spoken(text):
     return text
 
 
-def build(item, frames_dir, version, voice_py):
+def build(item, frames_dir, version, voice_py, reuse=None):
     frames = json.load(open(os.path.join(frames_dir, 'frames.json'), encoding='utf-8'))
     out_dir = os.path.join(ROOT, 'assets/video')
     os.makedirs(out_dir, exist_ok=True)
     stem = 'ai-work-%s-v%d' % (item, version)
     tmp = tempfile.mkdtemp(prefix='owvid-')
     segs, cues, t = [], [], 0.0
+    old = None
+    if reuse:
+        old_stem = os.path.join(out_dir, 'ai-work-%s-v%d' % (item, reuse))
+        blocks = open(old_stem + '.vtt', encoding='utf-8').read().strip().split('\n\n')[1:]
+        sec = lambda x: sum(float(p) * m for p, m in zip(x.split(':'), (3600, 60, 1)))
+        old = [(sec(b.split('\n')[1].split(' --> ')[0]), sec(b.split('\n')[1].split(' --> ')[1]), '\n'.join(b.split('\n')[2:])) for b in blocks]
+        if [c[2] for c in old] != [f['voice'] for f in frames]:
+            sys.exit('%s: the lines changed since v%d, so its audio cannot be reused' % (item, reuse))
     for i, f in enumerate(frames):
         wav = os.path.join(tmp, '%02d.wav' % i)
-        run(voice_py, os.path.join(TTS, 'synth-v4.py'), os.path.join(TTS, 'models/kokoro-v1.0.onnx'),
-            os.path.join(TTS, 'voices/voices-v1.0.bin'), spoken(f['voice']), VOICE, str(SPEED), wav)
+        if old:
+            run('ffmpeg', '-y', '-i', old_stem + '.mp4', '-ss', '%.3f' % old[i][0], '-to', '%.3f' % old[i][1], '-vn', '-ac', '1', '-ar', '24000', wav)
+        else:
+            run(voice_py, os.path.join(TTS, 'synth-v4.py'), os.path.join(TTS, 'models/kokoro-v1.0.onnx'),
+                os.path.join(TTS, 'voices/voices-v1.0.bin'), spoken(f['voice']), VOICE, str(SPEED), wav)
         d = dur(wav)
         total = d + 2 * PAD
         seg = os.path.join(tmp, '%02d.mp4' % i)
@@ -76,10 +91,12 @@ def build(item, frames_dir, version, voice_py):
 def main():
     frames_root = sys.argv[1]
     version = int(sys.argv[sys.argv.index('--version') + 1]) if '--version' in sys.argv else 1
+    reuse = int(sys.argv[sys.argv.index('--reuse-audio') + 1]) if '--reuse-audio' in sys.argv else None
+    items = [sys.argv[sys.argv.index('--only') + 1]] if '--only' in sys.argv else ['lead-scoring', 'morning-checks']
     voice_py = os.environ.get('VOICE_PY')
-    if not voice_py:
-        sys.exit('set VOICE_PY to a Python that has kokoro-onnx and soundfile')
-    ok = all([build(item, os.path.join(frames_root, item), version, voice_py) for item in ('lead-scoring', 'morning-checks')])
+    if not voice_py and not reuse:
+        sys.exit('set VOICE_PY to a Python that has kokoro-onnx and soundfile, or pass --reuse-audio N')
+    ok = all([build(item, os.path.join(frames_root, item), version, voice_py, reuse) for item in items])
     sys.exit(0 if ok else 1)
 
 

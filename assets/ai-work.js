@@ -751,7 +751,19 @@
       box.classList.add('n8-box');
       box.append(tabs, canvasP, listP, panelBox); w.body.appendChild(box);
       pick(s);
-      const toResult = () => { const r = panelBox.querySelector('.ow-result'); if (!r) return; const hs = [...panelBox.querySelectorAll('.ow-k, h4, dt')].filter((h) => h.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING), top = hs.length ? hs[hs.length - 1] : r; panelBox.scrollTop += top.getBoundingClientRect().top - panelBox.getBoundingClientRect().top - 8; };  // the score, its reasons or the decision in view, from the heading above it
+      const toResult = () => {  // the score, its reasons or the decision in view, from the heading above it
+        const r = panelBox.querySelector('.ow-result'), art = panelBox.firstElementChild; if (!r || !art) return;
+        art.style.paddingBottom = '';
+        const y = (e) => e.getBoundingClientRect().top - panelBox.getBoundingClientRect().top + panelBox.scrollTop - 8;
+        const all = [...panelBox.querySelectorAll('.ow-k, h4, dt')], hs = all.filter((h) => h.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING);
+        let want = y(hs.length ? hs[hs.length - 1] : r);
+        const max = panelBox.scrollHeight - panelBox.clientHeight;
+        if (want > max) {  // the panel cannot scroll that far: stop on the first heading below the limit, never mid-line
+          const h = all.find((x) => y(x) >= max); if (h) want = y(h);
+          if (want > max) art.style.paddingBottom = (parseFloat(getComputedStyle(art).paddingBottom) + want - max) + 'px';
+        }
+        panelBox.scrollTop = want;
+      };
       toResult(); requestAnimationFrame(toResult);
       if (curBtn) { curBtn.setAttribute('aria-current', 'true'); const centre = () => { region.scrollLeft = Math.max(0, curBtn.offsetLeft - region.clientWidth / 2 + 63); region.scrollTop = Math.max(0, curBtn.offsetTop - region.clientHeight / 2 + 22); }; centre(); requestAnimationFrame(centre); }
     }

@@ -23,6 +23,12 @@ EXCLUDED, STOPPED = [], []  # nodes left out of every shown path; both empty: th
 
 
 # ---------------------------------------------------------------- expressions (same rules as ai-work-render.js)
+
+def tab_label(esc, t):
+    """'Alex, dental studio' -> name, then the rest in a span that drops to its own line on phones (the text stays the same)."""
+    name, _, rest = t.partition(', ')
+    return esc(name) + (', <span class="ow-tabsub">%s</span>' % esc(rest) if rest else '')
+
 def _s(v):
     return '' if v is None else str(v)
 
@@ -619,7 +625,7 @@ def page(esc, page_shell_args):
     opt = lambda pairs: ''.join('<option value="%s">%s</option>' % (v, esc(t)) for v, t in pairs)
     BUDGETS = [('', 'Not stated'), ('under-1000', 'Under 1000'), ('1000-5000', '1000-5000'), ('5000+', '5000+')]
     SOURCES = [('google_ads', T['src_google_ads']), ('referral', 'Referral'), ('website', 'Website'), ('instagram', 'Instagram'), ('other', 'Other')]
-    tabs = ''.join('<button type="button" role="tab" aria-selected="%s" data-sample="%d">%s</button>' % ('true' if i == 0 else 'false', i, esc(s['tab']))
+    tabs = ''.join('<button type="button" role="tab" aria-selected="%s" data-sample="%d">%s</button>' % ('true' if i == 0 else 'false', i, tab_label(esc, s["tab"]))
                    for i, s in enumerate(lead_it['samples']))
     live = ('<div class="ow-live" data-lead><div class="ow-tabs" role="tablist" aria-label="Sample leads">%s</div>'
             '<form class="ow-form" autocomplete="off" action="javascript:void(0)">'
