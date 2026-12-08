@@ -7,12 +7,55 @@ const {chromium} = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
 const {execFileSync} = require('node:child_process');
 const path = require('node:path');
+const assert = require('node:assert/strict');
 
 const root = path.resolve(__dirname, '..');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8780';
 const routes = JSON.parse(execFileSync('python3', [path.join(root, 'tools/build_site.py'), '--routes'], {encoding: 'utf8'}));
 const fails = [];
 const fail = msg => { fails.push(msg); console.log('FAIL ' + msg); };
+
+const roleSlugs = ['chief-of-staff', 'executive-assistant', 'operations-manager', 'marketing-operations', 'ai-automation'];
+
+async function homeRoleDoors(page) {
+  assert.equal(await page.locator('h1').textContent(), 'I turn leadership priorities into progress.');
+  assert.equal(await page.locator('#top .roles').textContent(), 'Executive Operations × People Leadership × Intelligent Systems');
+  assert.equal(await page.locator('#top .about-block > p').first().textContent(),
+    'I help organizations align people, priorities, and processes, combining psychology-informed management with practical technology.');
+  assert.ok(await page.getByRole('link', {name: 'Download résumé', exact: true}).first().isVisible());
+  await page.locator('#top a[href="#case-studies"]').click();
+  assert.equal(new URL(page.url()).hash, '#case-studies');
+  await page.locator('#top a[href="#role-fit"]').click();
+  assert.equal(new URL(page.url()).hash, '#role-fit');
+  const doors = page.locator('#role-fit a');
+  assert.deepEqual(await doors.allTextContents(), ['Chief of Staff', 'Executive Assistant to CEO', 'Operations Manager', 'Marketing Operations', 'AI Automation Specialist']);
+  for (const [i, slug] of roleSlugs.entries()) {
+    await doors.nth(i).click();
+    assert.equal(new URL(page.url()).pathname, '/roles/' + slug);
+    await page.goBack();
+  }
+}
+
+async function homeReadingOrder(page) {
+  const sections = await page.locator('main > section').evaluateAll(nodes => nodes.map(n => [n.id, n.getBoundingClientRect().top]));
+  assert.deepEqual(sections.map(([id]) => id), ['top', 'numbers', 'recognition', 'case-studies', 'what-i-run', 'experience',
+    'leadership', 'ai-lab', 'testimonials', 'ways', 'contact']);
+  assert.ok(sections.every(([, y], i) => !i || y > sections[i - 1][1]), 'visual order must follow the DOM');
+}
+
+async function aboutTimeline(page) {
+  assert.ok(await page.locator('#experience #about img[alt="Ciarra Amor G. Mazaredo"]').isVisible());
+  assert.match(await page.locator('#about').textContent(), /A psychology degree and years of executive support/);
+  const entries = await page.locator('#experience .xp-row').evaluateAll(nodes => nodes.map(n => [
+    n.querySelector('.xp-role').firstChild.textContent.trim(), n.querySelector('.xp-when').firstChild.textContent.trim()
+  ]));
+  assert.deepEqual(entries, [
+    ['Head of People & Culture', 'Jun 2024 to Oct 2026'], ['Real Estate Marketing Operations Head', 'Aug 2023 to Feb 2024'],
+    ['Digital Marketing Specialist', 'Mar 2022 to Dec 2023'], ['SEO Analyst', 'Feb 2021 to Mar 2022'],
+    ['Executive Assistant', 'Jul 2019 to Jan 2022']
+  ]);
+  assert.match(await page.locator('#experience .xp-extra').textContent(), /BS Psychology/);
+}
 
 (async () => {
   const browser = await chromium.launch({channel: 'chrome', headless: true});
@@ -24,6 +67,11 @@ const fail = msg => { fails.push(msg); console.log('FAIL ' + msg); };
       page.on('pageerror', e => fail(`page error at ${width}: ${e.message}`));
       for (const route of routes) {
         const res = await page.goto(base + route);
+        if (route === '/') {
+          await homeReadingOrder(page);
+          await aboutTimeline(page);
+          await homeRoleDoors(page);
+        }
         const want = route === '/404' ? 404 : 200;
         if (res.status() !== 200 && !(route === '/404' && res.status() === want)) fail(`${route}: status ${res.status()}`);
         if (await page.locator('h1').count() !== 1) fail(`${route}: needs exactly one h1`);

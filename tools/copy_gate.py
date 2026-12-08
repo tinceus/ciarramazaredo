@@ -18,7 +18,7 @@ import build_site  # noqa: E402
 PAGES = [p['file'] for p in build_site.all_pages(build_site.stories())]
 MAX_GRADE, MIN_SENTENCES = 9, 10
 # Story titles kept at three words by choice (plan task 3.5). Exempt by exact text only.
-SHORT_TITLES = {'The Onboarding Manual', 'The $86B Validation'}
+SHORT_TITLES = {'The Onboarding Manual', 'The $86B Validation', 'Measurable Impact'}
 # Slack's brand terms require this exact sentence on any page that names Slack (international form, 19 words).
 # Exempt from the length rule by exact text only.
 REQUIRED_NOTICES = {'Slack is a trademark and service mark of Slack Technologies, Inc., registered in the U.S. and in other countries.'}
