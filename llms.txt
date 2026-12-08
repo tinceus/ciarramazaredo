@@ -11,7 +11,7 @@
 - [AI Sprint](https://ciarramazaredo.vercel.app/ai-sprint): one process reviewed in five business days, ending in a written brief (sample: https://ciarramazaredo.vercel.app/sample-assessment)
 - [AI work you can open](https://ciarramazaredo.vercel.app/ai-work): two workflows run in a simulated Mac, step by step, with voiced walkthrough videos (sample data)
 - [Contact](https://ciarramazaredo.vercel.app/contact): a role, or one process to automate
-- [Résumé (PDF)](https://ciarramazaredo.vercel.app/resume) · [Plain résumé for job boards](https://ciarramazaredo.vercel.app/resume-ats) · [Marketing Operations résumé](https://ciarramazaredo.vercel.app/resume-marketing-ops) · [AI Automation résumé](https://ciarramazaredo.vercel.app/resume-ai-automation)
+- [Résumé (PDF)](https://ciarramazaredo.vercel.app/resume) · [Plain résumé for job boards](https://ciarramazaredo.vercel.app/resume-ats) · [Executive Assistant résumé](https://ciarramazaredo.vercel.app/resume-executive-assistant) · [Operations Manager résumé](https://ciarramazaredo.vercel.app/resume-operations-manager) · [Marketing Operations résumé](https://ciarramazaredo.vercel.app/resume-marketing-ops) · [AI Automation résumé](https://ciarramazaredo.vercel.app/resume-ai-automation)
 
 ## Roles and industries
 - [Chief of Staff, remote](https://ciarramazaredo.vercel.app/roles/chief-of-staff): Senior management team of a 50+ person school. Workforce grew from about 24 to 53 in one year.

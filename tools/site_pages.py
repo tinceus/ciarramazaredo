@@ -8,6 +8,11 @@ for Ciarra's approval. Each proof link points at an existing case study, trial t
 ROLES = [
     {
         'slug': 'chief-of-staff',
+        'plan': (
+            'Map priorities and stakeholders.',
+            'Own leadership reporting and accountability.',
+            'Improve cross-functional execution.',
+        ),
         'title': 'Chief of Staff, remote',
         'role': 'Chief of Staff',
         'desc': 'Ciarra Amor G. Mazaredo, open to remote Chief of Staff roles. Senior management team experience in priorities, reporting, hiring and processes.',
@@ -35,6 +40,11 @@ ROLES = [
     },
     {
         'slug': 'executive-assistant',
+        'plan': (
+            'Audit calendar, inbox and meeting routines.',
+            'Own prep, scheduling and follow-ups.',
+            'Reduce administrative friction.',
+        ),
         'title': 'Executive Assistant to CEO, remote',
         'role': 'Executive Assistant to CEO',
         'desc': 'Ciarra Amor G. Mazaredo, open to remote Executive Assistant to CEO roles. Calendar, correspondence, transactions and presentations for senior leaders.',
@@ -58,11 +68,17 @@ ROLES = [
         'quote': None,
         'tools': 'Google Workspace · Notion · Trello · Slack · ChatGPT · Claude · Canva',
         'subject': 'Executive Assistant role',
-        'resume': '/resume-ats',
+        'resume': '/resume-executive-assistant',
+        'resume_word': '/assets/Ciarra_Mazaredo_Resume_ATS_ExecutiveAssistant.docx',
         'proof_line': 'Supported a Senior Vice President of Investment at Kidder Mathews with transactions, listings and correspondence.',
     },
     {
         'slug': 'operations-manager',
+        'plan': (
+            'Map processes and bottlenecks.',
+            'Standardize critical workflows.',
+            'Measure operational improvement.',
+        ),
         'title': 'Operations Manager, remote',
         'role': 'Operations Manager',
         'desc': 'Ciarra Amor G. Mazaredo, open to remote Operations Manager roles. Processes, SOPs, reporting and staff training for a growing team.',
@@ -86,14 +102,20 @@ ROLES = [
         'quote': None,
         'tools': 'Google Workspace · Notion · Airtable · ClickUp · Asana · Monday · Slack · Zapier',
         'subject': 'Operations Manager role',
-        'resume': '/resume-ats',
+        'resume': '/resume-operations-manager',
+        'resume_word': '/assets/Ciarra_Mazaredo_Resume_ATS_OperationsManager.docx',
         'proof_line': 'Designed the processes, forms and reports behind a school that grew from about 24 to 53 staff.',
     },
     {
         'slug': 'marketing-operations',
+        'plan': (
+            'Audit funnel, channels and measurement.',
+            'Improve campaign execution and reporting.',
+            'Optimize using data and tests.',
+        ),
         'resume': '/resume-marketing-ops',
         'title': 'Marketing Operations Specialist',
-        'role': 'Marketing Operations Specialist',
+        'role': 'Marketing Operations',
         'desc': 'Ciarra Amor G. Mazaredo, open to Marketing Operations roles. Email automation, campaign calendars and lead magnets, with an 83.57% click-to-open rate.',
         'h1': 'Campaigns that ship and report.',
         'lede': ['I built six multi-touch email automation workflows for a real estate coach across three brands.',
@@ -119,6 +141,11 @@ ROLES = [
     },
     {
         'slug': 'ai-automation',
+        'plan': (
+            'Map repetitive workflows and risk.',
+            'Build and test selected automations.',
+            'Evaluate reliability, impact and adoption.',
+        ),
         'resume': '/resume-ai-automation',
         'title': 'AI Automation Specialist',
         'role': 'AI Automation Specialist',
@@ -141,7 +168,7 @@ ROLES = [
         'task': ('task-growth-1', 'Clean a lead list and set scoring rules'),
         'workflow': ('ai-receptionist', 'AI receptionist that books visits'),
         'extra_link': ('/how-i-work#ai-safely', 'How I use AI safely'),
-        'more_links': [('/ai-work', 'Open my AI work desk')],
+        'first_sample': ('/ai-work', 'Open my AI work desk'),
         'quote': None,
         'tools': 'ChatGPT · Claude · Gemini · Perplexity · NotebookLM · Zapier · GoHighLevel',
         'subject': 'AI Automation role',
@@ -228,15 +255,7 @@ HUBS = {
 CASE_ROLE = {'edgyvis-people-ops': 'chief-of-staff', 'yokly-onboarding': 'executive-assistant', 'email-funnel': 'marketing-operations',
              'lead-magnet': 'marketing-operations', 'hackathon': 'ai-automation'}
 
-# Shared section on every role and industry page, taken from the live How I work page.
-START_FIRST = {  # page-specific first step; others use START[0]
-    'marketing-operations': 'Map your campaigns, lists and reports. Take over the calendar and the weekly numbers.',
-    'ai-automation': 'Map the recurring work and pick one process to automate first, with its human check.',
-}
-START_SECOND = {  # page-specific second step
-    'marketing-operations': 'Run the campaign calendar and the weekly numbers. Take two recurring campaigns fully off your plate.',
-    'ai-automation': 'Build the first workflow on your accounts, test it on real cases, and hand it over with notes.',
-}
+# Default plan for industry pages.
 START = [('Days 1 to 30', 'Meet the team and map the recurring work. Take over the calendar, weekly brief and first SOPs.'),
          ('Days 31 to 60', 'Run the meeting rhythm, track priorities, and take two recurring processes fully off your plate.'),
          ('Days 61 to 90', 'Propose one improvement, agree how to measure it, then run it and report the result.')]

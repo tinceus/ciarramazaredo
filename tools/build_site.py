@@ -255,21 +255,32 @@ def detail_page(item, hub_route, stories_by_id):
     plate = '\n'.join('      <li>%s</li>' % esc(x) for x in item['plate'])
     links = ['<li><a href="/case-studies/%s">Case study: %s<span class="sub">%s %s</span></a></li>' % (
         c, stories_by_id[c]['title'], stories_by_id[c]['headline'], stories_by_id[c]['headlineLabel'].lower()) for c in item['cases']]
-    steps = list(site_pages.START)
-    if item['slug'] in site_pages.START_FIRST:
-        steps[0] = (steps[0][0], site_pages.START_FIRST[item['slug']])
-    if item['slug'] in site_pages.START_SECOND:
-        steps[1] = (steps[1][0], site_pages.START_SECOND[item['slug']])
+    is_role = hub_route == '/roles'
+    steps = zip((label for label, _ in site_pages.START), item['plan']) if is_role else site_pages.START
     start = '\n'.join('      <li><strong>%s.</strong> %s</li>' % (esc(a), esc(b)) for a, b in steps)
-    links.append('<li><a href="/test-me#%s">Paid trial task: %s</a></li>' % (item['task'][0], esc(item['task'][1])))
-    links.append('<li><a href="/workflows#%s">Workflow: %s</a></li>' % (item['workflow'][0], esc(item['workflow'][1])))
+    if item.get('first_sample'):
+        href, label = item['first_sample']
+        links.insert(0, f'<li><a href="{href}">{esc(label)}</a></li>')
+    workflow = '<li><a href="/workflows#%s">Workflow: %s</a></li>' % (item['workflow'][0], esc(item['workflow'][1]))
+    task = '<li><a href="/test-me#%s">Paid trial task: %s</a></li>' % (item['task'][0], esc(item['task'][1]))
+    links.extend([workflow, task] if is_role else [task, workflow])
     if item.get('extra_link'):
         links.append('<li><a href="%s">%s</a></li>' % (item['extra_link'][0], esc(item['extra_link'][1])))
-    for h, t in item.get('more_links', []):
-        links.append('<li><a href="%s">%s</a></li>' % (h, esc(t)))
+    proof = '    <h2>%s</h2>\n    <ul class="next">\n      %s\n    </ul>\n' % (
+        'Curated proof' if is_role else 'See the proof for yourself', '\n      '.join(links))
+    inquiry = '/contact?role=' + item['slug'] + '#hiring' if is_role else mailto(item['subject'])
+    cta = 'Discuss an opportunity' if is_role else 'Email me about this role'
+    word_link = ('\n      <a class="btn" href="%s" download>Word file</a>' % item['resume_word']) if 'resume_word' in item else ''
     quote = ''
     if item.get('quote'):
         quote = '    <figure class="quote"><blockquote>%s</blockquote><figcaption>%s</figcaption></figure>\n' % (esc(item['quote'][0]), esc(item['quote'][1]))
+    plan_note = '    <p>A proposed plan. We can adapt it to your team’s priorities.</p>\n' if is_role else ''
+    email_text = f'<a href="{mailto(item["subject"])}">Email me</a>' if is_role else 'Email me'
+    intro = proof if is_role else f'''    <div class="cta-row">
+      <a class="btn btn-primary" href="{mailto(item['subject'])}">Email me about this role</a>
+      <a class="btn" href="/test-me">See the free hiring kit</a>
+    </div>
+'''
     body = f'''{header(route)}
 
 <main id="main">
@@ -278,37 +289,28 @@ def detail_page(item, hub_route, stories_by_id):
     <p class="eyebrow">{esc(eyebrow)}</p>
     <h1>{esc(item['h1'])}</h1>
     <p class="lede">{esc(' '.join(item['lede']))}</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto(item['subject'])}">Email me about this role</a>
-      <a class="btn" href="/test-me">See the free hiring kit</a>
-    </div>
-    <p class="objection">{esc(item['objection'])}</p>
+{intro}    <p class="objection">{esc(item['objection'])}</p>
     <ul class="values">
 {values}
     </ul>
     <dl class="metrics">
 {nums}
     </dl>
-    <h2>What I take off your plate</h2>
+    <h2>{'What I Can Own for Your Business' if is_role else 'What I take off your plate'}</h2>
     <ul class="plate">
 {plate}
     </ul>
-{quote}    <h2>See the proof for yourself</h2>
-    <ul class="next">
-      {"""
-      """.join(links)}
-    </ul>
-    <p class="tools"><strong>Tools I use:</strong> {item['tools']}</p>
-    <h2>How I would start with you</h2>
-    <ol class="start">
+{quote}{'' if is_role else proof}    <p class="tools"><strong>Tools I use:</strong> {item['tools']}</p>
+    <h2>{'First 90 days' if is_role else 'How I would start with you'}</h2>
+{plan_note}    <ol class="start">
 {start}
     </ol>
     <p>Each day can end with a short written update. More on my habits is on <a href="/how-i-work">how I work</a>.</p>
-    <h2>Talk about the role with me</h2>
-    <p>Email me with the role and your hours. I reply with when I can start and one question about your team.</p>
+    <h2>{'Next step' if is_role else 'Talk about the role with me'}</h2>
+    <p>{email_text} with the role and your hours. I reply with when I can start and one question about your team.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto(item['subject'])}">Email me about this role</a>
-      <a class="btn" href="{item.get('resume', '/resume')}">Download my résumé</a>
+      <a class="btn btn-primary" href="{inquiry}">{cta}</a>
+      <a class="btn" href="{item.get('resume', '/resume')}">Download my résumé</a>{word_link}
     </div>
   </article>
 </main>
@@ -682,7 +684,7 @@ def llms(pages):
 """ + '\n'.join(lines) + f"""
 {'' if site_pages.sprint_pending() else '- [AI Sprint](' + BASE + '/ai-sprint): one process reviewed in ' + site_pages.SPRINT_TERMS['size']['days'] + ', ending in a written brief (sample: ' + BASE + '/sample-assessment)' + chr(10)}- [AI work you can open]({BASE}/ai-work): two workflows run in a simulated Mac, step by step, with voiced walkthrough videos (sample data)
 - [Contact]({BASE}/contact): a role, or one process to automate
-- [Résumé (PDF)]({BASE}/resume) · [Plain résumé for job boards]({BASE}/resume-ats) · [Marketing Operations résumé]({BASE}/resume-marketing-ops) · [AI Automation résumé]({BASE}/resume-ai-automation)
+- [Résumé (PDF)]({BASE}/resume) · [Plain résumé for job boards]({BASE}/resume-ats) · [Executive Assistant résumé]({BASE}/resume-executive-assistant) · [Operations Manager résumé]({BASE}/resume-operations-manager) · [Marketing Operations résumé]({BASE}/resume-marketing-ops) · [AI Automation résumé]({BASE}/resume-ai-automation)
 
 ## Roles and industries
 """ + '\n'.join(roles) + """

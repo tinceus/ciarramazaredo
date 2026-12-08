@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Writes the three plain (ATS) résumé sources from one shared work history.
+"""Writes the plain (ATS) résumé sources from one shared work history.
 
   python3 tools/resume/build_ats.py         write resume-ats*.html
   python3 tools/resume/build_ats.py --check exit 1 if a file is out of date
 
-The history block (employer, title, dates, bullets) is shared, so it is identical in all three.
+The history block (employer, title, dates, bullets) is shared, so it is identical in all variants.
 Only the target line, summary, skills and the order of bullets inside a role differ.
 Every fact comes from Resume/Ciarra_Mazaredo_Resume_ChiefOfStaff.md or a story live on the site.
 Edit this file, never the HTML it writes. Then run: bash tools/build_resume.sh
@@ -39,7 +39,7 @@ JOBS = {
               'Rocky-CGM Construction Phils Inc., Dili, Timor-Leste and Isabel, Leyte (Hybrid) | Jul 2019 to Jan 2022', [
         ('ea', 'Coordinated executive calendars and appointments, organized financial records, and prepared stakeholder presentations with charts and graphs')]),
 }
-JOB_ORDER = ['edgyvis', 'yokly', 'kimbarber', 'gotham', 'rocky']  # reverse chronological by end date, same in all three
+JOB_ORDER = ['edgyvis', 'yokly', 'kimbarber', 'gotham', 'rocky']  # reverse chronological by end date, same in all variants
 ADDITIONAL = [
     "Content Writer and Graphic Designer (Freelance), Botanacea Wellness (United States) | 2022 to 2024: ghostwrote and edited website copy and educational articles published under the client's byline",
     'Marketing Executive (Freelance), Trip Quest Travel and Tours (Philippines) | 2022 to 2024: marketing and content support for a travel agency',
@@ -68,6 +68,28 @@ VARIANTS = {
             ('Communications', 'Public announcements, reputation messaging, campaign planning, editorial calendars, email marketing and automation, copywriting and editing'),
             ('Tools', 'Google Workspace, Notion, Airtable, ClickUp, Asana, Trello, Monday, Slack, Zapier, GoHighLevel, ChatGPT, Claude, Gemini, Perplexity, NotebookLM, Canva')],
         'order': {'edgyvis': ['smt', 'coord', 'reports', 'hiring', 'comms'], 'yokly': ['svp', 'train']},
+    },
+    'resume-ats-executive-assistant.html': {
+        'target': 'Target role: Executive Assistant to CEO',
+        'summary': ('Brings executive assistant experience supporting company leadership and a Senior Vice President of Investment, '
+                    'plus a marketing background in automation, email and communications.'),
+        'skills': [
+            ('Executive Support', 'Calendar and appointment management · Business correspondence · Transaction coordination · Letters of intent · Stakeholder presentations · Financial records'),
+            ('Executive Operations', 'Meeting workflows · Management reporting · Budgeting and financial oversight support · Stakeholder and external relations · Institutional correspondence'),
+        ],
+        'order': {'edgyvis': ['reports', 'comms', 'coord', 'smt', 'hiring'], 'yokly': ['svp', 'train']},
+    },
+    'resume-ats-operations-manager.html': {
+        'target': 'Target role: Operations Manager',
+        'summary': ('Operations leader who served on the senior management team of a 50+ person international school, '
+                    'with delegated decision-making authority across people, operations and institutional affairs. '
+                    'Runs the work behind the leader: priorities and deadlines across functions, processes and reporting, '
+                    'recruitment, budgeting support and stakeholder communication.'),
+        'skills': [
+            ('Executive Operations', 'Cross-functional project coordination · Priorities, ownership and deadlines · Process, form and SOP design · Meeting workflows · Management reporting · Budgeting and financial oversight support · Stakeholder and external relations · Institutional correspondence'),
+            ('People & Culture', 'Recruitment · Employee relations · Onboarding and training manuals · Staff training · Team leadership'),
+        ],
+        'order': {'edgyvis': ['coord', 'reports', 'hiring', 'smt', 'comms'], 'yokly': ['train', 'svp']},
     },
     'resume-ats-marketing-ops.html': {
         'target': 'Target roles: Marketing Operations Specialist | Marketing Automation | Email Marketing',

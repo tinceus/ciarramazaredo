@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Parse tests for the three plain (ATS) résumés. Exit 1 on any failure.
-Usage: python3 tools/test_resume.py
+"""Parse tests for the five plain (ATS) résumés. Exit 1 on any failure.
+Usage: python3 tools/test_resume.py (set RESUME_ASSETS_DIR to check a scratch build)
 
 Per résumé, PDF and Word: name alone on the first line, email and phone, its role words,
 five headings in order, no dashes or [CONFIRM. PDF: no Type 3 fonts, exactly 2 pages.
-Sources: smallest font 10pt or more, the work history identical in all three, and every
+Sources: smallest font 10pt or more, the work history identical in all five, and every
 number also in the Chief of Staff résumé or a live story. Prints a keyword report."""
 import html, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSET_DIR = os.environ.get('RESUME_ASSETS_DIR') or os.path.join(ROOT, 'assets')
 RESUME_MD = os.path.join(os.path.dirname(ROOT), 'Ciarra_Mazaredo_Resume_ChiefOfStaff.md')
 HEADINGS = ['SUMMARY', 'CORE SKILLS', 'PROFESSIONAL EXPERIENCE', 'EDUCATION', 'LEADERSHIP AND AWARDS']
 VARIANTS = [  # source, output base, role words, true keywords for that role
@@ -16,6 +17,10 @@ VARIANTS = [  # source, output base, role words, true keywords for that role
      ['project coordination', 'priorities', 'deadlines', 'SOP', 'management reporting', 'meeting workflows', 'recruitment',
       'employee relations', 'onboarding', 'budgeting', 'stakeholder', 'calendar', 'correspondence', 'Google Workspace',
       'ChatGPT', 'Claude', 'Zapier', 'Notion', 'ClickUp', 'Slack']),
+    ('resume-ats-executive-assistant.html', 'Ciarra_Mazaredo_Resume_ATS_ExecutiveAssistant', ['Target role: Executive Assistant to CEO'],
+     ['calendar', 'correspondence', 'transaction coordination', 'stakeholder presentations', 'financial records']),
+    ('resume-ats-operations-manager.html', 'Ciarra_Mazaredo_Resume_ATS_OperationsManager', ['Target role: Operations Manager'],
+     ['project ownership', 'priorities', 'deadlines', 'processes', 'reporting structures', 'onboarding']),
     ('resume-ats-marketing-ops.html', 'Ciarra_Mazaredo_Resume_ATS_MarketingOps', ['Marketing Operations', 'Marketing Automation'],
      ['email marketing', 'automation', 'campaign planning', 'editorial calendars', 'lead magnet', 'landing page', 'copywriting',
       'keyword research', 'click-to-open', 'GoHighLevel', 'Zapier', 'Canva', 'Notion', 'ChatGPT', 'Claude']),
@@ -75,8 +80,8 @@ for src_name, base, roles, keys in VARIANTS:
     extra = numbers(src.split('<body>')[1]) - allowed
     if extra:
         fails.append(f'{src_name}: numbers not in the résumé or a live story: {sorted(extra)}')
-    pdf = os.path.join(ROOT, 'assets', base + '.pdf')
-    docx = os.path.join(ROOT, 'assets', base + '.docx')
+    pdf = os.path.join(ASSET_DIR, base + '.pdf')
+    docx = os.path.join(ASSET_DIR, base + '.docx')
     for f in (pdf, docx):
         if not os.path.isfile(f):
             fails.append(f'missing {f}')
@@ -101,16 +106,27 @@ for src_name, base, roles, keys in VARIANTS:
         fails.append(f'{base}.pdf: page count {pages and pages.group(1)}, need exactly 2')
     docx_text = subprocess.run(['textutil', '-convert', 'txt', '-stdout', docx], capture_output=True, text=True, check=True).stdout
     check_text(base + '.docx', docx_text, roles)
-    low = pdf_text.lower()
+    if roles[0].startswith('Target role:'):
+        # Each tailored summary and skills excerpt must occur in the approved résumé.
+        source_text = open(RESUME_MD, encoding='utf-8').read()
+        summary, skills = src.split('<h2>Summary</h2>')[1].split('<h2>Professional Experience</h2>')[0].split('<h2>Core Skills</h2>')
+        excerpts = re.findall(r'<p>(.*?)</p>', summary) + re.findall(r'</b> (.*?)</p>', skills)
+        for excerpt in map(html.unescape, excerpts):
+            if excerpt not in source_text:
+                fails.append(f'{src_name}: unsourced excerpt: {excerpt}')
+            for ext, text in [('pdf', pdf_text), ('docx', docx_text)]:
+                if flat(excerpt) not in flat(text):
+                    fails.append(f'{base}.{ext}: missing tailored excerpt: {excerpt}')
+    low = flat(pdf_text).lower()
     hit = [k for k in keys if k.lower() in low]
     report.append(f'  {base}: {len(hit)} of {len(keys)} true keywords present' + (f' (missing: {", ".join(k for k in keys if k not in hit)})' if len(hit) < len(keys) else ''))
 
 h = list(histories.values())
 if any(x != h[0] for x in h[1:]):
-    fails.append('work history differs between the three sources: ' + '; '.join(
+    fails.append('work history differs between the five sources: ' + '; '.join(
         f'{n}: {sorted(histories[n] ^ h[0])[:2]}' for n in histories if histories[n] != h[0]))
 
 print('keyword report:\n' + '\n'.join(report))
 if fails:
     print('\n'.join(fails)); sys.exit(1)
-print('resume parse test: PASS (3 résumés, PDF and Word, 2 pages each, one shared history)')
+print('resume parse test: PASS (5 résumés, PDF and Word, 2 pages each, one shared history)')

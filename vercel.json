@@ -22,6 +22,16 @@
       "source": "/resume-ai-automation",
       "destination": "/assets/Ciarra_Mazaredo_Resume_ATS_AIAutomation.pdf",
       "permanent": false
+    },
+    {
+      "source": "/resume-executive-assistant",
+      "destination": "/assets/Ciarra_Mazaredo_Resume_ATS_ExecutiveAssistant.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/resume-operations-manager",
+      "destination": "/assets/Ciarra_Mazaredo_Resume_ATS_OperationsManager.pdf",
+      "permanent": false
     }
   ],
   "headers": [

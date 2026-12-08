@@ -27,6 +27,8 @@ for src in "$SITE"/tools/resume/resume-ats*.html; do
   name=$(basename "$src" .html)
   case "$name" in
     resume-ats) base=Ciarra_Mazaredo_Resume_ATS ;;
+    resume-ats-executive-assistant) base=Ciarra_Mazaredo_Resume_ATS_ExecutiveAssistant ;;
+    resume-ats-operations-manager) base=Ciarra_Mazaredo_Resume_ATS_OperationsManager ;;
     resume-ats-marketing-ops) base=Ciarra_Mazaredo_Resume_ATS_MarketingOps ;;
     resume-ats-ai-automation) base=Ciarra_Mazaredo_Resume_ATS_AIAutomation ;;
     *) echo "unknown source $name" >&2; exit 1 ;;
