@@ -1,7 +1,8 @@
 /* Everything that waits on Ciarra lives here. Empty values keep their section hidden.
    Fill a value, push, and the matching part of the site appears. */
 window.SITE = {
-  bookingUrl: null,          // NeetoCal link, for example "https://ciarra.neetocal.com/intro-call"
+  bookingUrl: null,          // HTTPS interview calendar
+  sprintBookingUrl: null,    // HTTPS consulting discovery calendar
   introVideoId: null,        // YouTube video id of the 60 to 90 second introduction
   pilot: {
     price: null             // for example "USD 500, credited to month one if you hire me"

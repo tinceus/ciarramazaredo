@@ -41,15 +41,15 @@
     <a href="/" class="logo">ciarra<span class="dot">.</span>mazaredo</a>
     <nav aria-label="Primary">
       <ul id="nav-menu">
-        <li><a href="/roles">Roles</a></li>
-        <li><a href="/case-studies">Case studies</a></li>
-        <li><a href="/workflows">Workflows</a></li>
-        <li><a href="/test-me">Test me</a></li>
-        <li><a href="/ai-sprint">AI Sprint</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/roles">Expertise</a></li>
+        <li><a href="/case-studies">Selected Work</a></li>
+        <li><a href="/workflows">AI Lab</a></li>
+        <li><a href="/#ways">Working With Me</a></li>
         <li><a href="/resume">Résumé</a></li>
       </ul>
     </nav>
-    <a href="mailto:ciarramazaredo@gmail.com?subject=Chief%20of%20Staff%20role" class="nav-cta" data-book>Email me</a>
+    <a href="/contact" class="nav-cta" aria-current="page">Let’s Talk</a>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
   </div>
 </header>
@@ -58,26 +58,42 @@
 <main id="main">
   <article class="detail container">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Contact</span></nav>
-    <h1>Two ways to work with me.</h1>
-    <p class="lede">Most people write to me about a role. Some want one process reviewed. Pick the path that fits, and the email opens with the right subject.</p>
-    <h2>About a role on your team</h2>
-    <p>I am open to remote Chief of Staff, Executive Assistant to CEO and Operations Manager roles. I am also open to Marketing Operations and AI Automation roles.</p>
-    <p>Tell me the role, your hours and the first problem you want solved. A link to the job post helps. If you want proof first, the free hiring kit has six paid trial tasks.</p>
+    <h1>Work with Ciarra</h1>
+    <p class="lede"><a href="#hiring">I’m hiring</a> · <a href="#consulting">I need a solution</a></p>
+    <h2 id="hiring">I’m hiring</h2>
+    <p>Tell me the role, your hours and the first problem you want solved. A link to the job post helps.</p>
+    <form id="hiring-form" class="fit-form" hidden>
+      <label for="role">Choose a target role</label>
+      <select id="role" name="role" required><option value="">Choose a role</option><option value="chief-of-staff">Chief of Staff</option><option value="executive-assistant">Executive Assistant to CEO</option><option value="operations-manager">Operations Manager</option><option value="marketing-operations">Marketing Operations Specialist</option><option value="ai-automation">AI Automation Specialist</option></select>
+      <label for="priority">First priority</label>
+      <textarea id="priority" name="priority" rows="2" maxlength="500" required></textarea>
+      <button class="btn" type="submit">Prepare hiring email</button>
+      <a class="btn btn-primary" data-draft hidden>Open hiring email draft</a>
+    </form>
     <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:ciarramazaredo@gmail.com?subject=Chief%20of%20Staff%20role" data-book>Email me about a role</a>
-      <a class="btn" href="/test-me">See the free hiring kit</a>
+      <a href="mailto:ciarramazaredo@gmail.com?subject=Employment%20inquiry">Email me about a role</a>
+      <a class="btn" data-calendar="bookingUrl" hidden>Schedule an interview</a>
     </div>
     <ul class="plate">
-      <li><a href="/roles">The five roles I am open to</a></li>
-      <li><a href="/resume">My résumé (PDF)</a>, or the <a href="/resume-ats">plain résumé for job boards</a></li>
+      <li><a href="/roles">Review relevant proof and download a tailored résumé</a></li>
+      <li><a href="/test-me">Hiring Kit</a></li>
     </ul>
-    <h2>About one process to automate</h2>
+    <h2 id="consulting">I need a solution</h2>
     <p>The AI Sprint reviews one process in five business days. It ends in a written brief that says build, simplify, use what you have, or wait.</p>
     <p>Tell me the process, how many times a week it runs and the tools it touches. A short screen recording of the steps helps too. Do not send passwords or private client records.</p>
+    <form id="consulting-form" class="fit-form" hidden>
+      <label for="process-name">Process</label>
+      <input id="process-name" name="process" maxlength="120" required>
+      <label for="tools">Tools involved</label>
+      <textarea id="tools" name="tools" rows="2" maxlength="500"></textarea>
+      <button class="btn" type="submit">Prepare consulting email</button>
+      <a class="btn btn-primary" data-draft hidden>Open consulting email draft</a>
+    </form>
     <div class="cta-row">
-      <a class="btn" href="mailto:ciarramazaredo@gmail.com?subject=AI%20Sprint%20fit%20call" data-sprint-inquiry>Book a free 15-minute fit call</a>
-      <a class="btn" href="/ai-sprint">Read about the AI Sprint</a>
+      <a href="mailto:ciarramazaredo@gmail.com?subject=Consulting%20inquiry">Email me about a process</a>
+      <a class="btn" data-calendar="sprintBookingUrl" hidden>Schedule a discovery call</a>
     </div>
+    <p><a href="/workflows">Review workflow examples</a> · <a href="/ai-sprint">Explore AI Sprint</a></p>
     <h2>Chat with me on WhatsApp</h2>
     <div class="wa-block">
       <img src="/assets/img/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Ciarra" width="150" height="150">
@@ -106,5 +122,6 @@
 <!-- /shell:footer -->
 
 <script src="/assets/site.js"></script>
+<script src="/assets/portfolio.js"></script>
 </body>
 </html>

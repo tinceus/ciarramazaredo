@@ -1,4 +1,4 @@
-/* Shared page behaviour: config slots, booking button, mobile menu, intro video, count-up. */
+/* Shared page behaviour: config slots, mobile menu, intro video, count-up. */
 (function () {
   const SITE = window.SITE || {};
   const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), SITE);
@@ -12,16 +12,13 @@
     el.hidden = false;
   });
 
-  /* Booking: email until a booking link is configured */
-  if (SITE.bookingUrl) {
-    document.querySelectorAll('[data-book]').forEach(a => {
-      a.href = SITE.bookingUrl;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      const label = [...a.childNodes].reverse().find(n => n.nodeType === 3 && n.textContent.trim());
-      if (label) label.textContent = ' Book a call';
-      else a.textContent = 'Book a call';
+  if (location.pathname === '/') {
+    const updateMenu = () => document.querySelectorAll('#nav-menu a[href^="/#"]').forEach(link => {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
+    updateMenu();
+    window.addEventListener('hashchange', updateMenu);
   }
 
   /* Mobile menu */

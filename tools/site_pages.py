@@ -208,7 +208,7 @@ INDUSTRIES = [
 
 HUBS = {
     '/roles': {
-        'title': 'Roles', 'h1': 'Five roles, one way of working.',
+        'title': 'Roles', 'h1': 'Different Roles. One Standard of Execution.',
         'desc': 'The five roles Ciarra Amor G. Mazaredo is open to: Chief of Staff, Executive Assistant to CEO, Operations Manager, Marketing Operations and AI Automation.',
         'lede': ['Each role below rests on the same habits. Owners and deadlines, clear reporting, and a person checking every output.',
                  'Pick the one closest to your opening. Each page shows the proof, a paid trial task and a workflow to look at.'],

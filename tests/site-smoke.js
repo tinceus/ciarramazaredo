@@ -57,6 +57,72 @@ async function aboutTimeline(page) {
   assert.match(await page.locator('#experience .xp-extra').textContent(), /BS Psychology/);
 }
 
+const menuLinks = [
+  ['About', '/#about'], ['Expertise', '/roles'], ['Selected Work', '/case-studies'],
+  ['AI Lab', '/workflows'], ['Working With Me', '/#ways'], ['Résumé', '/resume']
+];
+
+async function menuDestinations(page, route, noScript = false) {
+  const anchors = page.locator('#nav-menu a');
+  assert.deepEqual(await anchors.evaluateAll(nodes => nodes.map(n => [n.textContent, n.getAttribute('href')])), menuLinks);
+  const talk = page.locator('header .nav-cta');
+  assert.deepEqual([await talk.textContent(), await talk.getAttribute('href')], ['Let’s Talk', '/contact']);
+  const group = route.startsWith('/industries') || route.startsWith('/roles') ? '/roles' :
+    route.startsWith('/case-studies') ? '/case-studies' : ['/workflows', '/ai-work'].includes(route) ? '/workflows' :
+    ['/how-i-work', '/test-me', '/sample-assessment', '/ai-sprint'].includes(route) ? '/#ways' : null;
+  if (group) assert.equal(await page.locator('#nav-menu [aria-current]').getAttribute('href'), group);
+  if (noScript) {
+    for (const anchor of await anchors.all()) assert.ok(await anchor.isVisible(), route + ': no-JS menu');
+    const children = {'/roles': ['/industries', '/#what-i-run', ...roleSlugs.map(slug => '/roles/' + slug)],
+      '/': ['/test-me', '/ai-sprint', '/how-i-work'], '/workflows': ['/ai-work#lead-scoring']};
+    for (const href of children[route] || []) assert.ok(await page.locator('main a[href="' + href + '"]').first().isVisible(), href);
+  }
+}
+
+async function inquiryDrafts(page) {
+  await page.goto(base + '/contact?role=executive-assistant#hiring');
+  assert.equal(await page.inputValue('#role'), 'executive-assistant');
+  await page.fill('#priority', 'Calendar & board prep');
+  await page.locator('#hiring-form button').click();
+  const hiring = page.locator('#hiring-form [data-draft]');
+  const mail = new URL(await hiring.getAttribute('href'));
+  assert.equal(mail.protocol + mail.pathname, 'mailto:ciarramazaredo@gmail.com');
+  assert.equal(mail.searchParams.get('subject'), 'Employment inquiry: Executive Assistant to CEO');
+  assert.equal(mail.searchParams.get('body'), 'First priority: Calendar & board prep');
+  assert.ok(await hiring.evaluate(el => el === document.activeElement));
+  await page.fill('#priority', 'New priority');
+  assert.ok(await hiring.isHidden());
+  await page.fill('#process-name', 'Weekly report');
+  await page.fill('#tools', 'Sheets & email');
+  await page.locator('#consulting-form button').click();
+  const consulting = new URL(await page.locator('#consulting-form [data-draft]').getAttribute('href'));
+  assert.equal(consulting.protocol + consulting.pathname, 'mailto:ciarramazaredo@gmail.com');
+  assert.equal(consulting.searchParams.get('subject'), 'Consulting inquiry');
+  assert.equal(consulting.searchParams.get('body'), 'Process: Weekly report\r\nTools: Sheets & email');
+  await page.goto(base + '/contact?role=unlisted');
+  assert.equal(await page.inputValue('#role'), '');
+}
+
+async function emailAlongsideBooking(page) {
+  const interview = 'https://example.com/interview', discovery = 'https://example.com/discovery';
+  for (const [bookingUrl, sprintBookingUrl] of [[null, null], ['bad url', 'javascript:void(0)'],
+    [interview, null], [null, discovery], [interview, discovery]]) {
+    await page.route('**/assets/site-config.js', route => route.fulfill({contentType: 'application/javascript',
+      body: 'window.SITE=' + JSON.stringify({bookingUrl, sprintBookingUrl})}));
+    await page.goto(base + '/contact');
+    for (const [key, expected] of [['bookingUrl', bookingUrl === interview ? interview : null],
+      ['sprintBookingUrl', sprintBookingUrl === discovery ? discovery : null]]) {
+      const calendar = page.locator('[data-calendar="' + key + '"]');
+      assert.equal(await calendar.isVisible(), Boolean(expected));
+      assert.equal(await calendar.getAttribute('href'), expected);
+      const email = calendar.locator('..').locator('a[href^="mailto:"]');
+      assert.ok(await email.isVisible());
+      assert.match(decodeURIComponent(await email.getAttribute('href')), key === 'bookingUrl' ? /Employment inquiry/ : /Consulting inquiry/);
+    }
+    await page.unroute('**/assets/site-config.js');
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({channel: 'chrome', headless: true});
   const links = new Set();
@@ -77,14 +143,15 @@ async function aboutTimeline(page) {
         if (await page.locator('h1').count() !== 1) fail(`${route}: needs exactly one h1`);
         if (await page.locator('main').count() !== 1) fail(`${route}: needs exactly one main`);
         if (!(await page.title())) fail(`${route}: no title`);
-        const cta = (await page.locator('header .nav-cta').innerText()).trim();
-        if (!['Email me', 'Book a fit call', 'Book a call'].includes(cta)) fail(`${route}: header button reads "${cta}"`);
+        await menuDestinations(page, route);
         const layout = await page.evaluate(() => ({vw: innerWidth, sw: document.documentElement.scrollWidth}));
         if (layout.sw > layout.vw + 1) fail(`${route}: sideways scroll at ${width} (${layout.sw} > ${layout.vw})`);
         for (const href of await page.locator('a[href]').evaluateAll(ns => ns.map(n => n.href))) if (href.startsWith(base)) links.add(href.split('#')[0]);
         const axe = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
         for (const v of axe.violations) fail(`${route} at ${width}: ${v.id} (${v.nodes.length}) ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(' | ')}`);
       }
+      await inquiryDrafts(page);
+      await emailAlongsideBooking(page);
       if (width === 390) {
         await page.goto(base + '/workflows');
         const toggle = page.locator('.nav-toggle');
@@ -106,7 +173,11 @@ async function aboutTimeline(page) {
     const p = await plain.newPage();
     for (const route of routes.filter(r => r !== '/404')) {
       await p.goto(base + route);
-      if (!(await p.locator('nav a[href="/workflows"]').isVisible())) fail(`${route}: menu links hidden without JavaScript`);
+      await menuDestinations(p, route, true);
+      if (route === '/contact') {
+        assert.ok(await p.locator('#hiring-form').isHidden() && await p.locator('#consulting-form').isHidden());
+        for (const intent of ['Employment', 'Consulting']) assert.ok(await p.locator('a[href*="subject=' + intent + '"]').isVisible());
+      }
       if (!(await p.locator('h1').isVisible())) fail(`${route}: h1 hidden without JavaScript`);
     }
     await p.goto(base + '/case-studies');
@@ -132,7 +203,12 @@ async function aboutTimeline(page) {
       await sp.route('**/assets/site-config.js', r => r.fulfill({contentType: 'application/javascript', body: 'window.SITE=' + JSON.stringify({sprintBookingUrl: configured})}));
       await sp.goto(base + '/ai-sprint?workflow=weekly-report');
       const h = await sp.locator('[data-sprint-inquiry]').first().getAttribute('href');
-      if (configured.startsWith('https') ? !/example\.com\/fit.*workflow=weekly-report/.test(h) : !h.startsWith('mailto:')) fail('booking link handling: ' + configured + ' gave ' + h);
+      assert.ok(h.startsWith('mailto:') && h.includes('weekly%20report'), 'Sprint email remains available');
+      const calendar = sp.locator('[data-calendar="sprintBookingUrl"]').first();
+      if (configured.startsWith('https')) {
+        assert.match(await calendar.getAttribute('href'), /example\.com\/fit.*workflow=weekly-report/);
+        assert.ok(await calendar.isVisible());
+      } else assert.ok(await calendar.isHidden());
       await sp.unroute('**/assets/site-config.js');
     }
     await sp.goto(base + '/ai-sprint?workflow=%3Cscript%3E');

@@ -15,8 +15,8 @@ BASE = 'https://ciarramazaredo.vercel.app'
 NAME = 'Ciarra Amor G. Mazaredo'
 EMAIL = 'ciarramazaredo@gmail.com'
 WHATSAPP = 'https://wa.me/message/6D7T7R5ZGZVHL1'  # her WhatsApp Business link (no phone number shown); QR in assets/img/whatsapp-qr.svg
-NAV = [('/roles', 'Roles'), ('/case-studies', 'Case studies'), ('/workflows', 'Workflows'), ('/test-me', 'Test me'),
-       ('/ai-sprint', 'AI Sprint'), ('/resume', 'Résumé')]
+NAV = [('/#about', 'About'), ('/roles', 'Expertise'), ('/case-studies', 'Selected Work'),
+       ('/workflows', 'AI Lab'), ('/#ways', 'Working With Me'), ('/resume', 'Résumé')]
 FOOTER_LINKS = [('/how-i-work', 'How I work'), ('/industries', 'Industries'), ('/contact', 'Contact'), (WHATSAPP, 'WhatsApp')]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_pages  # noqa: E402  (copy for role and industry pages)
@@ -58,13 +58,16 @@ def mailto(subject):
     return 'mailto:%s?subject=%s' % (EMAIL, subject.replace(' ', '%20'))
 
 
-def header(route, subject, skip=('#main', 'Skip to content'), label='Email me', attr='data-book'):
+def header(route, skip=('#main', 'Skip to content')):
+    groups = {'/roles': '/roles', '/industries': '/roles', '/case-studies': '/case-studies',
+              '/ai-work': '/workflows', '/workflows': '/workflows', '/test-me': '/#ways',
+              '/how-i-work': '/#ways', '/ai-sprint': '/#ways', '/sample-assessment': '/#ways'}
+    group = groups.get('/' + route.strip('/').split('/')[0])
     items = []
-    for href, text in NAV:  # keep `label` for the header button
-        if href == '/ai-sprint' and site_pages.sprint_pending():
-            continue  # held: the Sprint page stays out of the menu until her five answers are in
-        cur = href == route or (not href.startswith('/#') and href != '/' and route.startswith(href + '/'))
-        items.append('        <li><a href="%s"%s>%s</a></li>' % (href, ' aria-current="page"' if cur else '', text))
+    for href, text in NAV:
+        current = ' aria-current="page"' if href == route else ' aria-current="location"' if href == group else ''
+        items.append('        <li><a href="%s"%s>%s</a></li>' % (href, current, text))
+    contact_current = ' aria-current="page"' if route == '/contact' else ''
     return '\n'.join([
         '<!-- shell:header -->',
         '<a class="skip-link" href="%s">%s</a>' % skip,
@@ -74,7 +77,7 @@ def header(route, subject, skip=('#main', 'Skip to content'), label='Email me', 
         '    <nav aria-label="Primary">',
         '      <ul id="nav-menu">', *items, '      </ul>',
         '    </nav>',
-        '    <a href="%s" class="nav-cta" %s>%s</a>' % (mailto(subject), attr, label),
+        '    <a href="/contact" class="nav-cta"%s>Let’s Talk</a>' % contact_current,
         '    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>',
         '  </div>',
         '</header>',
@@ -178,7 +181,7 @@ def case_page(cs):
             '    <figure class="quote"><blockquote>%s</blockquote><figcaption>%s</figcaption></figure>' % (esc(t['quote']), t['author'])
             for t in cs['testimonials'])
     tools = ('<p class="tools"><strong>Tools:</strong> %s</p>' % cs['tools']) if cs['tools'] else ''
-    body = f'''{header(route, 'Chief of Staff role')}
+    body = f'''{header(route)}
 
 <main id="main">
   <article class="case container">
@@ -205,7 +208,7 @@ def case_page(cs):
     {tools}
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto('Chief of Staff role')}" data-book>Email me about a role like this</a>
+      <a class="btn btn-primary" href="/contact?role={site_pages.CASE_ROLE[cs['id']]}#hiring">Discuss an opportunity</a>
     </div>
     <h2>See the same skills at work</h2>
     <ul class="next">
@@ -267,7 +270,7 @@ def detail_page(item, hub_route, stories_by_id):
     quote = ''
     if item.get('quote'):
         quote = '    <figure class="quote"><blockquote>%s</blockquote><figcaption>%s</figcaption></figure>\n' % (esc(item['quote'][0]), esc(item['quote'][1]))
-    body = f'''{header(route, item['subject'])}
+    body = f'''{header(route)}
 
 <main id="main">
   <article class="detail container">
@@ -276,7 +279,7 @@ def detail_page(item, hub_route, stories_by_id):
     <h1>{esc(item['h1'])}</h1>
     <p class="lede">{esc(' '.join(item['lede']))}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto(item['subject'])}" data-book>Email me about this role</a>
+      <a class="btn btn-primary" href="{mailto(item['subject'])}">Email me about this role</a>
       <a class="btn" href="/test-me">See the free hiring kit</a>
     </div>
     <p class="objection">{esc(item['objection'])}</p>
@@ -304,7 +307,7 @@ def detail_page(item, hub_route, stories_by_id):
     <h2>Talk about the role with me</h2>
     <p>Email me with the role and your hours. I reply with when I can start and one question about your team.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto(item['subject'])}" data-book>Email me about this role</a>
+      <a class="btn btn-primary" href="{mailto(item['subject'])}">Email me about this role</a>
       <a class="btn" href="{item.get('resume', '/resume')}">Download my résumé</a>
     </div>
   </article>
@@ -324,7 +327,7 @@ def hub_page(hub_route, stories_by_id):
     title = '%s · %s' % (hub['title'], NAME)
     trail = [('Home', '/'), (hub['crumb'], hub_route)]
     cards = '\n'.join(f'''    <li class="hub-card"><a href="{hub['prefix']}{it['slug']}"><strong>{esc(it['title'])}</strong></a><span>{esc(it['h1'])} {esc(it['proof_line'])}</span></li>''' for it in hub['items'])
-    body = f'''{header(hub_route, 'Which role fits')}
+    body = f'''{header(hub_route)}
 
 <main id="main">
   <article class="detail container">
@@ -332,16 +335,17 @@ def hub_page(hub_route, stories_by_id):
     <h1>{esc(hub['h1'])}</h1>
     <p class="lede">{esc(' '.join(hub['lede']))}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto('Which role fits')}" data-book>Email me the job post</a>
+      <a class="btn btn-primary" href="{mailto('Which role fits')}">Email me the job post</a>
       <a class="btn" href="/test-me">See the free hiring kit</a>
     </div>
     <ul class="hub">
 {cards}
     </ul>
+{'    <p><a href="/industries">Industries</a> · <a href="/#what-i-run">Core expertise</a></p>' if hub_route == '/roles' else ''}
     <h2>Not sure which one fits</h2>
     <p>Email me with the job post. I will tell you which of these it matches and what I would do first.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto('Which role fits')}" data-book>Email me the job post</a>
+      <a class="btn btn-primary" href="{mailto('Which role fits')}">Email me the job post</a>
       <a class="btn" href="/test-me">See the free hiring kit</a>
     </div>
   </article>
@@ -360,9 +364,8 @@ def lis(items, cls=''):
     return '<ul%s>\n%s\n    </ul>' % (' class="%s"' % cls if cls else '', '\n'.join('      <li>%s</li>' % esc(x) for x in items))
 
 
-def page_shell(route, title, desc, subject, main, extra_head='', scripts='', alt=NAME + ', Chief of Staff', noindex=False, sprint_header=False):
-    hdr = header(route, subject, label='Book a fit call', attr='data-sprint-inquiry') if sprint_header else header(route, subject)
-    return head(title, desc, route, extra_head, alt=alt, noindex=noindex).replace('og:type" content="article"', 'og:type" content="website"') + f"""{hdr}
+def page_shell(route, title, desc, main, extra_head='', scripts='', alt=NAME + ', Chief of Staff', noindex=False):
+    return head(title, desc, route, extra_head, alt=alt, noindex=noindex).replace('og:type" content="article"', 'og:type" content="website"') + f"""{header(route)}
 
 <main id="main">
 {main}
@@ -374,6 +377,10 @@ def page_shell(route, title, desc, subject, main, extra_head='', scripts='', alt
 {scripts}</body>
 </html>
 """
+
+
+def calendar_link(key, label):
+    return f'<a class="btn" data-calendar="{key}" hidden>{label}</a>'
 
 
 def sprint_page():
@@ -411,7 +418,8 @@ def sprint_page():
     <h1>{esc(S['h1'])}</h1>
     <p class="lede">{esc(S['lede'])}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{fit_mail}" data-sprint-inquiry>Book a free 15-minute fit call</a>
+      <a class="btn btn-primary" href="{fit_mail}" data-sprint-inquiry>Email me about a fit call</a>
+      {calendar_link('sprintBookingUrl', 'Schedule a discovery call')}
       <a class="btn" href="/sample-assessment">See a sample brief</a>
     </div>
     <ul class="values">
@@ -439,7 +447,8 @@ def sprint_page():
     <p>{esc(' '.join(price_lines[1:]))}</p>
     <p>{esc(site_pages.sprint_fmt(S['price_reason']))} {esc(S['no_build'])}</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{fit_mail}" data-sprint-inquiry>Book a free 15-minute fit call</a>
+      <a class="btn btn-primary" href="{fit_mail}" data-sprint-inquiry>Email me about a fit call</a>
+      {calendar_link('sprintBookingUrl', 'Schedule a discovery call')}
     </div>
     <h2>What happens after the brief</h2>
     {lis(S['after'], 'plate')}
@@ -450,13 +459,14 @@ def sprint_page():
     <h2 id="fit-check">Check your fit in one minute</h2>
 {fit_form}
     <div class="cta-row">
-      <a class="btn btn-primary" href="{fit_mail}" data-sprint-inquiry>Book a free 15-minute fit call</a>
+      <a class="btn btn-primary" href="{fit_mail}" data-sprint-inquiry>Email me about a fit call</a>
+      {calendar_link('sprintBookingUrl', 'Schedule a discovery call')}
       <a class="btn" href="/workflows">See the free workflows</a>
     </div>
     <p class="objection">{esc(S['ways_out'])}</p>
   </article>"""
-    return page_shell(route, title, site_pages.sprint_fmt(S['desc']), 'AI Sprint fit call', main, '<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>\n' % (service, crumbs_ld([('Home', '/'), ('AI Sprint', route)])),
-                      '<script src="/assets/portfolio.js"></script>\n', alt=NAME, noindex=site_pages.sprint_pending(), sprint_header=True)
+    return page_shell(route, title, site_pages.sprint_fmt(S['desc']), main, '<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>\n' % (service, crumbs_ld([('Home', '/'), ('AI Sprint', route)])),
+                      '<script src="/assets/portfolio.js"></script>\n', alt=NAME, noindex=site_pages.sprint_pending())
 
 
 def sample_page():
@@ -489,40 +499,58 @@ def sample_page():
     <p>The builder gets the fields, the approval step, the recovery steps and the test cases from this brief. The build is quoted as a fixed price. Accounts stay in the owner's name.</p>
     <h2>Want a brief like this</h2>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto('AI Sprint fit call')}" data-sprint-inquiry>Book a free 15-minute fit call</a>
+      <a class="btn btn-primary" href="{mailto('AI Sprint fit call')}" data-sprint-inquiry>Email me about a fit call</a>
+      {calendar_link('sprintBookingUrl', 'Schedule a discovery call')}
       <a class="btn" href="/ai-sprint">Back to the AI Sprint</a>
     </div>
   </article>"""
-    return page_shell(route, '%s · %s' % (S['title'], NAME), S['desc'], 'AI Sprint fit call', main,
+    return page_shell(route, '%s · %s' % (S['title'], NAME), S['desc'], main,
                       '<script type="application/ld+json">%s</script>\n' % crumbs_ld([('Home', '/'), ('AI Sprint', '/ai-sprint'), ('Sample brief', route)]),
-                      '<script src="/assets/portfolio.js"></script>\n', alt=NAME, noindex=site_pages.sprint_pending(), sprint_header=True)
+                      '<script src="/assets/portfolio.js"></script>\n', alt=NAME, noindex=site_pages.sprint_pending())
 
 
 def contact_page():
     C = site_pages.CONTACT
     route = '/contact'
+    role_options = ''.join('<option value="%s">%s</option>' % (r['slug'], esc(r['role'])) for r in site_pages.ROLES)
     main = f"""  <article class="detail container">
     {crumbs_nav([('Home', '/'), ('Contact', route)])}
-    <h1>Two ways to work with me.</h1>
-    <p class="lede">Most people write to me about a role. Some want one process reviewed. Pick the path that fits, and the email opens with the right subject.</p>
-    <h2>About a role on your team</h2>
-    <p>I am open to remote Chief of Staff, Executive Assistant to CEO and Operations Manager roles. I am also open to Marketing Operations and AI Automation roles.</p>
-    <p>Tell me the role, your hours and the first problem you want solved. A link to the job post helps. If you want proof first, the free hiring kit has six paid trial tasks.</p>
+    <h1>Work with Ciarra</h1>
+    <p class="lede"><a href="#hiring">I’m hiring</a> · <a href="#consulting">I need a solution</a></p>
+    <h2 id="hiring">I’m hiring</h2>
+    <p>Tell me the role, your hours and the first problem you want solved. A link to the job post helps.</p>
+    <form id="hiring-form" class="fit-form" hidden>
+      <label for="role">Choose a target role</label>
+      <select id="role" name="role" required><option value="">Choose a role</option>{role_options}</select>
+      <label for="priority">First priority</label>
+      <textarea id="priority" name="priority" rows="2" maxlength="500" required></textarea>
+      <button class="btn" type="submit">Prepare hiring email</button>
+      <a class="btn btn-primary" data-draft hidden>Open hiring email draft</a>
+    </form>
     <div class="cta-row">
-      <a class="btn btn-primary" href="{mailto('Chief of Staff role')}" data-book>Email me about a role</a>
-      <a class="btn" href="/test-me">See the free hiring kit</a>
+      <a href="{mailto('Employment inquiry')}">Email me about a role</a>
+      {calendar_link('bookingUrl', 'Schedule an interview')}
     </div>
     <ul class="plate">
-      <li><a href="/roles">The five roles I am open to</a></li>
-      <li><a href="/resume">My résumé (PDF)</a>, or the <a href="/resume-ats">plain résumé for job boards</a></li>
+      <li><a href="/roles">Review relevant proof and download a tailored résumé</a></li>
+      <li><a href="/test-me">Hiring Kit</a></li>
     </ul>
-    <h2>About one process to automate</h2>
+    <h2 id="consulting">I need a solution</h2>
     <p>The AI Sprint reviews one process{'' if site_pages.SPRINT_TERMS['size']['pending'] else ' in ' + site_pages.SPRINT_TERMS['size']['days']}. It ends in a written brief that says build, simplify, use what you have, or wait.</p>
     <p>Tell me the process, how many times a week it runs and the tools it touches. A short screen recording of the steps helps too. Do not send passwords or private client records.</p>
+    <form id="consulting-form" class="fit-form" hidden>
+      <label for="process-name">Process</label>
+      <input id="process-name" name="process" maxlength="120" required>
+      <label for="tools">Tools involved</label>
+      <textarea id="tools" name="tools" rows="2" maxlength="500"></textarea>
+      <button class="btn" type="submit">Prepare consulting email</button>
+      <a class="btn btn-primary" data-draft hidden>Open consulting email draft</a>
+    </form>
     <div class="cta-row">
-      <a class="btn" href="{mailto('AI Sprint fit call')}" data-sprint-inquiry>Book a free 15-minute fit call</a>
-      <a class="btn" href="/ai-sprint">Read about the AI Sprint</a>
+      <a href="{mailto('Consulting inquiry')}">Email me about a process</a>
+      {calendar_link('sprintBookingUrl', 'Schedule a discovery call')}
     </div>
+    <p><a href="/workflows">Review workflow examples</a> · <a href="/ai-sprint">Explore AI Sprint</a></p>
     <h2>Chat with me on WhatsApp</h2>
     <div class="wa-block">
       <img src="/assets/img/whatsapp-qr.svg" alt="QR code that opens a WhatsApp chat with Ciarra" width="150" height="150">
@@ -538,15 +566,16 @@ def contact_page():
     <p>I am based in Mandaluyong City, Philippines, and I work remotely. I write first and call when a decision needs talking through. You can also find me on <a href="https://www.linkedin.com/in/ciarra-m/" target="_blank" rel="noopener">LinkedIn</a>.</p>
     <p>My email is <a href="mailto:{EMAIL}">{EMAIL}</a>. More on how I keep you informed is on <a href="/how-i-work">how I work</a>.</p>
   </article>"""
-    return page_shell(route, '%s · %s' % (C['title'], NAME), C['desc'], 'Chief of Staff role', main,
-                      '<script type="application/ld+json">%s</script>\n' % crumbs_ld([('Home', '/'), ('Contact', route)]), alt=NAME)
+    return page_shell(route, '%s · %s' % (C['title'], NAME), C['desc'], main,
+                      '<script type="application/ld+json">%s</script>\n' % crumbs_ld([('Home', '/'), ('Contact', route)]),
+                      '<script src="/assets/portfolio.js"></script>\n', alt=NAME)
 
 
 def ai_work_page():
     """/ai-work: the Mac simulation. Data and HTML come from tools/ai_work_build.py; every step is computed."""
     import ai_work_build
     main, P, _ = ai_work_build.page(esc, None)
-    return page_shell('/ai-work', '%s · %s' % (P['title'], NAME), P['desc'], 'AI Automation role', main,
+    return page_shell('/ai-work', '%s · %s' % (P['title'], NAME), P['desc'], main,
                       '<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Lato:wght@400;700;900&family=Roboto:wght@400;500&display=swap" rel="stylesheet">\n'
                       '<link rel="stylesheet" href="/assets/ai-work.css">\n',
                       '<script src="/workflows/lead-to-booked-call/score-lead.js"></script>\n<script src="/assets/ai-work-render.js"></script>\n'
@@ -647,7 +676,7 @@ def llms(pages):
              for hub in site_pages.HUBS.values() for it in hub['items']]
     return f"""# {NAME}
 
-> Open to Chief of Staff, Executive Assistant to CEO and Operations Manager roles. Also open to Marketing Operations and AI Automation roles. Remote, based in Mandaluyong City, Philippines (UTC+8). Available immediately.
+> Executive Operations × People Leadership × Intelligent Systems. Remote, based in Mandaluyong City, Philippines (UTC+8). Available immediately.
 
 ## Pages
 """ + '\n'.join(lines) + f"""
@@ -686,7 +715,7 @@ def build():
         else:
             text = open(os.path.join(ROOT, p['file']), encoding='utf-8').read()
             skip = ('#case-wrap', 'Skip to the case study') if p['file'] == 'case-studies.html' else ('#main', 'Skip to content')
-            text = put(text, 'header', header(p['route'], p['subject'], skip))
+            text = put(text, 'header', header(p['route'], skip))
             text = put(text, 'footer', footer())
             if p['file'] == 'case-studies.html':
                 block = case_list(cs_list)
@@ -720,8 +749,8 @@ def check(pages, out):
             want = BASE + ('/' if r == '/' else r)
             if f.canon != want:
                 errs.append('%s: canonical %r, want %r' % (p['file'], f.canon, want))
-        btn = re.search(r'<a href="[^"]*" class="nav-cta"[^>]*>([^<]*)</a>', text)
-        want_btn = 'Book a fit call' if p['route'] in ('/ai-sprint', '/sample-assessment') else 'Email me'
+        btn = re.search(r'<a href="/contact" class="nav-cta"[^>]*>([^<]*)</a>', text)
+        want_btn = 'Let’s Talk'
         if not btn or btn.group(1) != want_btn:
             errs.append('%s: header button reads %r, want %r' % (p['file'], btn and btn.group(1), want_btn))
         if f.h1 != 1:
